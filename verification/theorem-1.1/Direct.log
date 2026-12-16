@@ -1,0 +1,102 @@
+ORRW.Theorem11.main : ∀ (d : ℕ) (hd : 4 ≤ d),
+  (∀ (I : Type u_1) (F : Type u_2) [inst : Fintype I] [inst_1 : Nonempty I] [inst_2 : Fintype F]
+      (G : ORRW.ManuscriptGeometry.ManuscriptGraph d I),
+      ORRW.ManuscriptGeometry.SymmetryFamily G F →
+        let Γ := G.periodic ⋯;
+        ∃ aG K,
+          0 < aG ∧
+            aG < 1 ∧
+              0 < K ∧
+                ∀ (a : ℝ),
+                  aG ≤ a →
+                    ∀ (ha : a ≤ 1),
+                      let α := ENNReal.ofReal a;
+                      let hα := ⋯;
+                      let ν := ORRW.Theorem11.ProposalArrays.tickLaw I (Fin (2 * Γ.Δ)) α hα;
+                      let μ := MeasureTheory.Measure.infinitePi fun x => ν;
+                      (∀ (v : (Fin d → ℤ) × I)
+                          (H : ORRW.Theorem11.ProposalArrays.Marks (ORRW.ManuscriptGeometry.IntCell d) I)
+                          (p : List (ORRW.ManuscriptGeometry.IntCell d × I)),
+                          μ
+                              {ω |
+                                ∀ (k : ℕ) (h : k < p.length),
+                                  ORRW.Theorem11.Coupling.markedJumpVertex Γ.table
+                                      (ORRW.Theorem11.Coupling.liftVertex v) (ORRW.ManuscriptGeometry.relativeMarks v H)
+                                      ω (k + 1) =
+                                    ORRW.Theorem11.Coupling.liftVertex p[k]} =
+                            G.pathProbability α v H p) ∧
+                        (∀ (v : ORRW.ManuscriptGeometry.IntCell d × I) (x : ORRW.ManuscriptGeometry.IntCell d)
+                            (H : ORRW.Theorem11.ProposalArrays.Marks (ORRW.ManuscriptGeometry.IntCell d) I),
+                            ∑' (k : ℕ),
+                                μ
+                                  {ω |
+                                    (ORRW.Theorem11.Coupling.markedJumpVertex Γ.table
+                                          (ORRW.Theorem11.Coupling.liftVertex v)
+                                          (ORRW.ManuscriptGeometry.relativeMarks v H) ω k).1 =
+                                      ORRW.Theorem11.Coupling.latticePoint x} ≤
+                              ENNReal.ofReal
+                                ((a ^ Finset.card H)⁻¹ * K /
+                                  (1 + ‖ORRW.Theorem11.Coupling.latticePoint (x - v.1)‖) ^ 2)) ∧
+                          (∀ (v : (Fin d → ℤ) × I)
+                              (H : ORRW.Theorem11.ProposalArrays.Marks (ORRW.ManuscriptGeometry.IntCell d) I),
+                              ∀ᵐ (ω : ℕ → ORRW.Theorem11.ProposalArrays.Rows I (Fin (2 * Γ.Δ))) ∂μ,
+                                ∀ (z : ORRW.Theorem11.PathMaximum.Cell d × I),
+                                  {k |
+                                      ORRW.Theorem11.Coupling.markedJumpVertex Γ.table
+                                          (ORRW.Theorem11.Coupling.liftVertex v)
+                                          (ORRW.ManuscriptGeometry.relativeMarks v H) ω k =
+                                        z}.Finite) ∧
+                            ∃ Sigma,
+                              Sigma.PosDef ∧
+                                ∀ (v : ORRW.ManuscriptGeometry.IntCell d × I),
+                                  Filter.Tendsto
+                                    (ORRW.Theorem11.Coupling.vertexJumpHalfLaw Γ.table
+                                      (ORRW.Theorem11.Coupling.liftVertex v) ν)
+                                    Filter.atTop (nhds (ORRW.Theorem11.Coupling.jumpBrownianHalfLaw Sigma))) ∧
+    let Γ := ORRW.FreshLatticeSymmetry.NN.directionGraph (ORRW.FreshLatticeSymmetry.NN.cellEmbedding d) ⋯;
+    ∃ aG K D,
+      0 < aG ∧
+        aG < 1 ∧
+          0 < K ∧
+            0 ≤ D ∧
+              ∀ (a : ℝ),
+                aG ≤ a →
+                  ∀ (ha : a ≤ 1),
+                    let α := ENNReal.ofReal a;
+                    let hα := ⋯;
+                    let ν := ORRW.Theorem11.ProposalArrays.tickLaw Unit (Fin (2 * Γ.Δ)) α hα;
+                    let μ := MeasureTheory.Measure.infinitePi fun x => ν;
+                    (∀ (v : ORRW.Theorem11.PathMaximum.Cell d × Unit)
+                        (M : ORRW.Theorem11.ProposalArrays.Marks (ORRW.Theorem11.PathMaximum.Cell d) Unit)
+                        (x : ORRW.Theorem11.PathMaximum.Cell d),
+                        ∑' (k : ℕ), μ {ω | (ORRW.Theorem11.Coupling.markedJumpVertex Γ.table v M ω k).1 = x} ≤
+                          ENNReal.ofReal ((a ^ Finset.card M)⁻¹ * K / (1 + ‖x - v.1‖) ^ 2)) ∧
+                      (∀ (v : ORRW.Theorem11.PathMaximum.Cell d × Unit)
+                          (M : ORRW.Theorem11.ProposalArrays.Marks (ORRW.Theorem11.PathMaximum.Cell d) Unit),
+                          ∀ᵐ (ω : ℕ → ORRW.Theorem11.ProposalArrays.Rows Unit (Fin (2 * Γ.Δ))) ∂μ,
+                            ∀ (z : ORRW.Theorem11.PathMaximum.Cell d × Unit),
+                              {k | ORRW.Theorem11.Coupling.markedJumpVertex Γ.table v M ω k = z}.Finite) ∧
+                        ∃ σ,
+                          0 < σ ∧
+                            0.9 / ↑d ≤ σ ^ 2 ∧
+                              σ ^ 2 ≤ 1.1 / ↑d ∧
+                                (a = 1 → σ ^ 2 = 1 / ↑d) ∧
+                                  (σ ^ 2 • 1).PosDef ∧
+                                    (∀ (n : ℕ),
+                                        1 ≤ n →
+                                          ∀ (j : Fin d),
+                                            |∫ (ω :
+                                                    ℕ →
+                                                      ORRW.Theorem11.ProposalArrays.Rows Unit
+                                                        (ORRW.FreshLatticeSymmetry.Dir d)),
+                                                    ORRW.FreshLatticeSymmetry.W d n ω j ^
+                                                      2 ∂ORRW.FreshLatticeSymmetry.NN.law d α hα -
+                                                  ↑n * σ ^ 2| ≤
+                                              D * ↑n ^ 0.56) ∧
+                                      (∀ (v : ORRW.Theorem11.PathMaximum.Cell d × Unit),
+                                          Filter.Tendsto (ORRW.Theorem11.Coupling.vertexJumpHalfLaw Γ.table v ν)
+                                            Filter.atTop
+                                            (nhds (ORRW.Theorem11.Coupling.jumpBrownianHalfLaw (σ ^ 2 • 1)))) ∧
+                                        Filter.Tendsto (ORRW.FreshLatticeSymmetry.NN.signedJumpHalfLaw α hα)
+                                          Filter.atTop (nhds (ORRW.Theorem11.Coupling.jumpBrownianHalfLaw (σ ^ 2 • 1)))
+'ORRW.Theorem11.main' depends on axioms: [propext, Classical.choice, Quot.sound]
