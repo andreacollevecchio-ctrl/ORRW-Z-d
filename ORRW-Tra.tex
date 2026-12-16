@@ -1,0 +1,1097 @@
+
+\documentclass[12pt]{amsart}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,xcolor,enumitem,needspace}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\setlength{\textwidth}{6.8in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{0in}
+%\usepackage[demo]{graphicx}
+%\usepackage{caption}
+%\usepackage{subcaption}
+%\usepackage{color,graphicx}        % standard LaTeX graphics tool
+%\usepackage{hyperref}\hypersetup{
+%    colorlinks=true,
+%    linkcolor=purple,
+%    filecolor=blue,       
+%    urlcolor=cyan,
+%    }
+%\usepackage{wrapfig}
+  
+%% 
+%\def\MR#1{\href{http://www.ams.org/mathscinet-getitem?mr=#1}{MR#1}}     %% make hyperlink to MR numbers
+\setlength{\oddsidemargin}{0in}
+\setlength{\evensidemargin}{0in}
+\renewcommand{\baselinestretch}{1.3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\definecolor{resultgreen}{RGB}{48,99,77}
+\definecolor{resultwash}{RGB}{241,247,242}
+\mdfdefinestyle{result}{linecolor=black!55,backgroundcolor=white,
+  linewidth=.5pt,nobreak=true,innerleftmargin=9pt,innerrightmargin=9pt,
+  innertopmargin=5pt,innerbottommargin=5pt,
+  skipabove=8pt,skipbelow=8pt,splittopskip=\topskip}
+\mdfdefinestyle{principal}{style=result,linecolor=resultgreen,
+  backgroundcolor=resultwash,linewidth=.85pt}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem*{dfn}{Definition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\Ent}{D_{\mathrm{KL}}}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\edges}{\mathfrak C}
+\setcounter{tocdepth}{2}
+\hypersetup{pdftitle={Transience and diffusion for once-reinforced random walk on periodic lattices},pdfauthor={Andrea Collevecchio and Pierre Tarr\`es},pdfdisplaydoctitle=true}
+\begin{document}
+\title[Transience and diffusion for ORRW]{Transience and diffusion for once-reinforced\\random walk on periodic lattices}
+\author[A. Collevecchio]{Andrea Collevecchio}
+\address{School of Mathematics, Monash University, Clayton, Victoria, Australia}
+\email{Andrea.Collevecchio@monash.edu}
+\author[P. Tarr\`es]{Pierre Tarr\`es}
+\address{Courant Institute of Mathematical Sciences, New York University, New York, USA, and NYU Shanghai, Shanghai, China}
+\email{pmt5@nyu.edu}
+
+\date{}
+
+\subjclass[2020]{60K35, 60G50, 60F17}
+\keywords{Once-reinforced random walk, periodic lattice, transience, Green function, invariance principle, change of measure, bond percolation}
+\begin{abstract}
+We prove that once-reinforced random walk on $\Z^d$, with $d\ge4$, is transient and satisfies a functional invariance principle, for small reinforcement. This extends the result of Elboim and Kozma (2026) to dimensions four and five. Both results hold on periodic lattices of rank at least four, under a symmetry assumption. We also obtain an inverse-square bound on the Green function, for every finite set of edges which are reinforced at time zero, and, on the nearest-neighbour lattice, a quantitative estimate for the variance. The proof combines a change of measure introduced by the authors in an earlier paper, applied at the times when the walk is restarted, with a representation of the walk on a percolation cluster which grows as the walk opens closed edges. These ingredients are then, in turn, combined with an induction in the spirit of Elboim--Sly and Elboim--Kozma.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+In 1990, Burgess Davis~\cite{Davis90} introduced a simple reinforcement model, called once-reinforced random walk (ORRW), which can be described as follows. Let $G=(V,E)$ be a connected undirected simple graph with at least two vertices and bounded degrees. Fix $a>0$. Initially, each edge is assigned weight one. The process jumps to nearest neighbours. At each jump, an edge incident to the current vertex is chosen with probability proportional to its weight. The very first time an edge is traversed, in either direction, its weight changes to $1/a$, and then remains unaltered. We say that an edge is \emph{reinforced} if its weight is $1/a$, and \emph{unreinforced} if its weight is one. Hence, for $a<1$ the walk prefers the edges that it has already traversed, while $a=1$ corresponds to simple random walk. Despite its simple definition, ORRW turns out to be difficult to analyse, and there are many conjectures.
+
+Elboim and Kozma~\cite[Theorem~1]{EK} proved transience and an invariance principle on $\Z^d$, for $d\ge6$ and small enough reinforcement. In this paper we extend these results to dimensions four and five, and to a class of periodic lattices.
+
+In the proofs we often look at the walk from a given time onwards, and at that time the walk remembers the edges that it has already traversed. For this reason, we allow a finite set $H\subseteq E$ of edges to be reinforced at time zero, and we call $H$ the \emph{initial reinforced set}. We use $\PP_{a,H}^v$ and $\E_{a,H}^v$ to denote the law and the expectation of the walk started at $v$ with initial reinforced set $H$. We omit $H$ from the notation when it is empty.
+
+\needspace{5\baselineskip}
+\subsection{Transience and diffusion on periodic lattices}
+
+We start with an example. Consider the ladder, i.e.~two copies of $\Z$ joined by an edge, called a rung, at each integer. To locate the walker one needs both the integer $x$ and the copy $i$ of $\Z$ on which it stands. The two endpoints of the rung at $x$ form one \emph{cell}. The label $i$ of the copy is the \emph{type} of the vertex. A jump along one of the copies of $\Z$ changes the cell, and a jump along a rung changes the type.
+
+In general, let $I$ be a finite nonempty set of labels. At each $x\in\Z^d$ place one vertex $(x,i)$ for each $i\in I$. The label $i$ is the \emph{type} of $(x,i)$. The \emph{cell} at $x$ is the finite set $C_x=\{(x,i)\colon i\in I\}$. We call the resulting graph a \emph{periodic lattice of rank $d$} if it is invariant under translations of the cells, i.e.~whenever $(x,i)$ and $(y,j)$ are neighbours, so are $(x+z,i)$ and $(y+z,j)$ for every $z\in\Z^d$. As above, we always assume that the graph is connected and has bounded degrees. The lattice $\Z^d$ has a single type and one vertex per cell. We write $\pi(x,i)=x$ for the cell coordinate, and we measure the distance between cell coordinates with the Euclidean norm $|\cdot|$.
+
+For our main result we need one more assumption. On $\Z^d$, the reflection $x\mapsto-x$ reverses every displacement and preserves the graph. On a general periodic lattice we allow several symmetries to play this role together. By a symmetry we mean a graph automorphism, i.e.~a bijection of the vertices which preserves adjacency in both directions. We assume that $G$ has a finite family $\mathcal S$ of symmetries of the following form.
+ Each $g\in\mathcal S$ maps the vertices of type $i$ to vertices of type $\varphi_g(i)$, where $\varphi_g$ is a permutation of $I$, and
+$$
+                 g(x,i)=(A_gx+b_{g,i},\varphi_g(i)),
+$$
+where $A_g$ is an integer matrix of determinant $\pm1$, and the vector $b_{g,i}\in\Z^d$ is the cell coordinate of the image of $(0,i)$. In particular, two vertices of the same type whose cells differ by $u$ are mapped to vertices whose cells differ by $A_gu$. We require that zero is the only vector which is left fixed by all these linear maps, i.e.
+\begin{equation}\label{sym}
+             \{u\in\R^d:A_gu=u\text{ for every }g\in\mathcal S\}=\{0\}.
+\end{equation}
+
+We say that the walk visits the cell $C_x$ when it visits any of its vertices. Denote by $W_n$ the vertex occupied by the walk after $n$ jumps.  For the walk started at $v$ with initial reinforced set $H$, the expected number of visits to $C_x$, including the one at time zero, is
+$$
+ \mathcal G_{a,H}(v,x)
+  =\E_{a,H}^v\!\left[\sum_{n=0}^\infty\ind_{\{W_n\in C_x\}}\right]
+  =\sum_{n=0}^\infty \PP_{a,H}^v(\pi W_n=x).
+$$
+We refer to $\mathcal G_{a,H}$ as the Green function of the walk. 
+
+\begin{mdframed}[style=principal]
+\begin{thm}\label{main}
+Let $G$ be a periodic lattice of rank $d\ge4$ which satisfies~\eqref{sym}. There exist $a_G\in(0,1)$ and $C_G<\infty$ such that the following holds for $a_G\le a\le1$.
+
+\smallskip
+\noindent a) For every starting vertex $v$, every $x\in\Z^d$ and every finite initial reinforced set $H$, one has
+\begin{equation}\label{eq:mainGreen}
+       \mathcal G_{a,H}(v,x)\le\frac{a^{-|H|}C_G}{(1+|x-\pi v|)^2}.
+\end{equation}
+In particular the walk is transient in this regime.
+
+\smallskip
+\noindent b) Suppose that no edge is reinforced at time zero, i.e.~$H=\varnothing$, and let $Z^{(n)}$ be the linear interpolation of $Z^{(n)}_{k/n}=(\pi W_k-\pi v)/\sqrt n$ for $k\ge0$. Then
+\begin{equation}\label{eq:jump-limit}
+ Z^{(n)}
+      \Longrightarrow\big(\Sigma_{G,a}^{1/2}B_t\big)_{t\ge0}
+\end{equation}
+in distribution, in the topology of uniform convergence on compact time intervals. Here $B$ is a standard $d$-dimensional Brownian motion and $\Sigma_{G,a}$ is a positive definite matrix which does not depend on $v$.
+
+\smallskip
+\noindent c) On the nearest-neighbour lattice $\Z^d$, one has $\Sigma_{G,a}=\sigma_{d,a}^2\Id$ with $.9/d\le\sigma_{d,a}^2\le1.1/d$ and $\sigma_{d,1}^2=1/d$. Moreover, the first coordinate $W_n^{(1)}$ of $W_n$ satisfies
+\begin{equation}\label{eq:scalar-variance}
+       \E_a^0[(W_n^{(1)})^2]=n\sigma_{d,a}^2+O_d(n^{.56}).
+\end{equation}
+\end{thm}
+\end{mdframed}
+
+Theorem~\ref{main}~a) states that the expected number of visits to a cell decays at least as the inverse square of its distance from the starting cell, and that the initial reinforced set affects this bound at most through the factor $a^{-|H|}$.
+
+We now comment on the assumptions. Notice that only finitely many edges have an endpoint in $C_0$, and every other edge is a translate of one of these. Hence the cell coordinate changes by a bounded amount at each jump. On $\Z^d$, the reflection $x\mapsto-x$ alone gives~\eqref{sym}, and this holds for any finite symmetric set of steps which generates the lattice. On a graph with two types, a reflection may interchange the types. For example, take $I=\{0,1\}$ and join $(x,0)$ to $(x+s,1)$ for $s=0,e_1,\ldots,e_d$, where $e_j$ are the coordinate vectors. The map $(x,i)\mapsto(-x,1-i)$ preserves adjacency. For this map $A_g=-\Id$, so that~\eqref{sym} holds. In the proof, the symmetry assumption is used to bound the mean displacement of the walk, uniformly over the starting types.
+
+\subsection{Ideas of the proof}
+
+The main issue is to quantify how much the edges traversed in the past affect the future displacement of the walk. To this end, we compare two walks which start from the vertex occupied at a given time. The first one keeps all the edges reinforced up to that time. The second one is \emph{fresh}, i.e.~it starts with no reinforced edges. When the two walks are driven by the same randomness, that is they are coupled,  they can disagree for the first time only at an edge which is reinforced for one of them and not for the other.
+
+Elboim and Kozma~\cite[Section~1.3]{EK} compare the walk with a concatenation of independent walks. They bound the capacity of the set of sites visited in the past in a box, and then use this bound to count those sites. As they point out, in dimension five a capacity bound of order $r^2$ still allows order $r^{10/3}$ sites in a box of side $r$, and a second walk can hit such a set with substantial probability. We use a more direct approach that does not need the capacity.
+We estimate directly how often a fresh walk meets the range of the past. The critical scale for this estimate is easiest to see in dimension four. The Green function of simple random walk at distance $s$ is of order $s^{-2}$ (see~\cite[Chapter~4]{LL}). If an annulus of radii $s$ and $2s$ contains $O(s^2)$ sites visited in the past, their contribution to the expected number of visits is $O(1)$. Summing over dyadic annuli up to radius $r$ gives $O(\log r)$. We prove a weighted bound of this order at sufficiently many times along the path of the reinforced walk.
+
+Two tools connect this estimate to the law of the walk. The first one is the change of measure formula of~\cite[Proposition~1.4]{CT}. It shows that the relative entropy of the law of the fresh walk with respect to the law of the walk with initial reinforced set $H$ is proportional to the expected number of distinct edges of $H$ which are traversed by the fresh walk. At the times that we select, this gives a bound of order $(1-a)^2\log r$ on the relative entropy. This bound allows us to transfer, from the fresh walk to the walk which keeps its past, a lower bound on the probability of entering a prescribed ball.
+
+The second tool is a representation of the walk in terms of bond percolation. The walk moves on the cluster of the edges which are open at time zero, until it opens a closed edge by attempting to cross it. Conditioning the initial configuration to contain $H$ gives the walk with initial reinforced set $H$. This explains the factor $a^{-|H|}$ in~\eqref{eq:mainGreen}. Both constructions are given in Section~\ref{sec:change}.
+
+In Section~\ref{sec:periodic-start} we prove the bound on the Green function and the comparison with fresh walks together, by induction on the time horizon. This induction is in the spirit of Elboim and Sly~\cite{ES} and of Elboim and Kozma~\cite{EK}. The bound on the Green function controls how often the walk meets its past. Conversely, replacing parts of the path by fresh walks yields an approximation by Brownian motion, from which we obtain the bound on the Green function at the next stage of the induction. In Section~\ref{sec:diffusion} we pass from the times of the proposals to the actual jumps of the walk, and we identify the limiting covariance.
+
+\subsection{Relation to earlier work}\label{sec:literature}
+
+ORRW is part of the larger class of reinforced random walks introduced by Coppersmith and Diaconis~\cite{CD87}. The first model to be considered in this class was the linearly edge-reinforced random walk (LERRW), where each time an edge is traversed its weight is increased by a constant. Several results are available for LERRW (see~\cite{MR06,ACK14,ST15,DST15}), and their proofs use partial exchangeability. The latter property is not satisfied by ORRW, and this explains why this process is harder to study than LERRW.
+
+\paragraph{\bf Trees and ladders.}
+ORRW has been studied extensively on $\Z$ and on other trees, where ruin probabilities can be computed. On $\Z$, Davis~\cite{Davis90} proved recurrence, and Pfaffelhuber and Stiefel~\cite{PS21} studied the moments of the range, which is of order $\sqrt n$. Durrett, Kesten and Limic~\cite{DKL02} proved that on regular trees ORRW is transient, with positive speed, for every value of the reinforcement. Collevecchio~\cite{Col06} proved transience on supercritical Galton--Watson trees. Kious and Sidoravicius~\cite{KS18} showed that ORRW exhibits a phase transition between recurrence and transience on certain trees with polynomial growth. A complete analysis on trees was provided in~\cite{CKS20}, where the critical value of the reinforcement is identified, for every infinite locally finite tree, with its branching-ruin number.
+
+Very few results are available on graphs with cycles. Sellke~\cite{Sellke} proved recurrence on the ladder $\Z\times\{1,2\}$ for every $a<1$, and on $\Z\times\{1,\ldots,d\}$ for small reinforcement. Vervoort~\cite{Ver02} proved recurrence for large reinforcement on a class of graphs which generalise the ladder. Kious, Schapira and Singh~\cite{KSS} proved recurrence, and a shape theorem for the range, on $\Z\times\Gamma$ for every finite connected graph $\Gamma$ and sufficiently small $a$.
+
+\paragraph{\bf Here are some of the conjectures on $\Z^d$.}
+Sidoravicius conjectured that ORRW is recurrent on $\Z^d$ for $d\in\{1,2\}$, and that for $d\ge3$ it undergoes a phase transition, being recurrent when the reinforcement is large and transient when it is small (see~\cite{KSS} and~\cite[Section~2]{Koz13}). For large reinforcement, Ordemann, Berkolaiko, Havlin and Bunde~\cite{OBHB00} predicted that after $n$ steps the displacement of the walk is of order $n^{1/(d+1)}$ and its range is of order $n^{d/(d+1)}$; see also~\cite{OTBHB01}. 
+On $\Z^2$, Beffara~\cite[page~54, Conjecture~7]{Bef11} conjectured that for large enough reinforcement the walk is recurrent, that the set of points visited by time $t$ has cardinality of order $t^{2/3}$ and diameter of order $t^{1/3}$, and that this set, rescaled by its diameter, converges in probability to a deterministic shape. A model which mimics features of ORRW was introduced and studied by Dembo, Groisman, Huang and Sidoravicius~\cite{DGHS21}, who recall the conjecture that the range of ORRW has an asymptotic shape as time goes to infinity. 
+
+\paragraph{\bf Results on $\Z^d$ and on general graphs.}
+In~\cite{CT} we introduced the change of measure formula recalled in Section~\ref{sec:change}, and we used it to prove the following results. On $\Z^d$, with $d\ge2$, the vertex range $\mathcal R_n=\{W_0,\ldots,W_n\}$ satisfies a large deviations bound at scale $n^{d/(d+2)}$: for every $a\in(0,1)$ there exist $u>0$ and $\nu>0$ such that, for all large $n$,
+$$
+ \PP_a^0\big(|\mathcal R_n|\le u\,n^{d/(d+2)}\big)\le\exp\{-\nu\,n^{d/(d+2)}\}
+$$
+(see~\cite[Theorem~1.1]{CT}). On every non-amenable graph, ORRW is transient for small reinforcement. More precisely, there exists $a_G\in(0,1)$ such that, for $a\in(a_G,1)$, the probability that the walk is at its starting point after $n$ jumps decays exponentially in $n$. Moreover, for every $a\in(0,1)$, if the walk is recurrent then the number of edges that it has traversed cannot grow sublinearly in time (see~\cite[Theorem~1.2]{CT}). On every graph on which simple random walk is transient, the first return time $S$ to the starting vertex $v$ satisfies $\limsup_{a\uparrow1}\E_a^v[S]=\infty$ (see~\cite[Theorem~1.3]{CT}). 
+
+Elboim and Kozma~\cite[Theorem~1]{EK} proved that ORRW on $\Z^d$ is transient for $d\ge6$ and small reinforcement, and that in this regime the walk can be coupled with Brownian motion. Bou-Rabee and Peres~\cite[Theorems~1.1--1.3]{BRP} proved $\E_a^0[|\mathcal R_n|]\ge c_d(an)^{d/(d+1)}$ for $d\ge2$ and $0<a\le1$, together with a stretched-exponential lower-tail bound and a finite-time estimate for the occupation of a site. This improves the exponent $d/(d+2)$ of~\cite{CT} to $d/(d+1)$, which is the exponent predicted for large reinforcement in~\cite{OBHB00} and, for $d=2$, in~\cite{Bef11}. As pointed out in~\cite{BRP}, for $2\le d\le5$ no value of $a<1$ was known to give recurrence or transience. Theorem~\ref{main} gives transience for $d\in\{4,5\}$ and $a$ close to one; dimensions two and three are not covered by our result. For the proof we need estimates of a different nature, which are uniform in the time horizon and which depend on the distance from the starting cell.
+
+\section{Percolation and change of measure}\label{sec:change}
+
+Our first task is to describe ORRW as a walk on a percolation cluster. From this description we derive the change of measure formula of~\cite{CT}, and a bound on the relative entropy between a fresh walk and a walk with a given initial reinforced set.
+
+\subsection{A walk on a percolation cluster}\label{sec:opening}
+
+From now on we assume $0<a\le1$. As in~\cite{CT}, we embed the walk in a continuous-time process $(X_t)_{t\ge0}$, which we define as follows. The process jumps to nearest neighbours. When it is at a vertex, it crosses each incident unreinforced edge at rate $a$, and each incident reinforced edge at rate one. Denote by $\zeta_n$ the time of its $n$-th jump, with $\zeta_0=0$. Dividing all the rates at a vertex by $a$ gives the weights of the introduction. Hence the embedded chain $X_{\zeta_n}$ has the law of $W_n$.
+
+Dembo, Huang and Sidoravicius~\cite[Remark~1.7 and Proposition~1.9]{DHS} considered a similar construction, when the reinforcement is rational, by adding parallel copies of an edge after its first crossing.  Here we use instead a random number of attempts before the first crossing.
+
+\paragraph{\bf Formal construction.}
+Suppose that no edge is reinforced at time zero. To each unoriented edge $e$ we attach an independent random variable $K_e$, which we call the \emph{threshold} of $e$, with
+$$
+                 \PP(K_e=k)=a(1-a)^{k-1},\qquad k=1,2,\ldots .
+$$
+Independently of the thresholds, we attach to each edge a Poisson clock with rate one, which runs only while the walk is at one of the endpoints of the edge. Each time the clock of $e$ rings, the walk attempts to cross $e$. The attempts made from the two endpoints of $e$ are counted together. The first $K_e-1$ attempts fail, i.e.~the walk does not move. At the $K_e$-th attempt the walk crosses $e$, and every later attempt succeeds as well. Notice that, given that the first $k$ attempts have failed, the next attempt succeeds with probability $a$, for every $k\ge0$. Hence, averaging over the thresholds, the walk crosses each unreinforced edge at rate $a$ and each reinforced edge at rate one, i.e.~it has the law of $(X_t)_{t\ge0}$.
+
+We say that an edge $e$ is \emph{open} at time zero if $K_e=1$, and \emph{closed} otherwise. The set of open edges
+$
+                         \omega=\{e:K_e=1\}
+$
+is an independent bond percolation with density $a$. Given $\omega$, let $Y$ be the walk started at $v$ which uses only the clocks of the open edges. In other words, $Y$ is the random walk on the open cluster of $v$ which crosses each open edge at rate one. Let $\kappa$ be the first time at which $X$ crosses an edge which is closed at time zero. The paths of $X$ and $Y$ coincide on $[0,\kappa)$. At time $\kappa$ the walk opens the edge that it crosses. This may join two open clusters, or add an edge to the cluster of the walk. From that time on, the set of open edges consists of $\omega$ together with all the edges crossed so far.
+To describe the first opening, denote by $L_t^Y(u)$ the time spent by $Y$ at $u$ up to time $t$, and set $u_e(t)=L_t^Y(x)+L_t^Y(y)$ for $e=\{x,y\}$. We call $u_e(t)$ the \emph{endpoint time} of $e$. Given $e\notin\omega$, the first attempt on $e$ fails and the number of further attempts needed to cross $e$ has again the geometric distribution above. Hence, for $a<1$, the probability that $e$ has not been opened after $s$ units of endpoint time is
+$$
+ h_a(s)=e^{-s}\left(1+\sum_{k\ge1}\frac{s^k}{k!}(1-a)^{k-1}\right)
+       =\frac{e^{-as}-a e^{-s}}{1-a}.
+$$
+Denote by $\E_a^v$ the expectation with respect to the thresholds and the clocks, for the walk started at $v$. Given $\omega$ and the path of $Y$, the clocks and the thresholds of the closed edges are still independent. Hence, for every bounded nonnegative functional $\Phi$ of the path up to time $t$, one has
+\begin{equation}\label{eq:open-cluster-law}
+ \E_a^v[\Phi(X)\ind_{\{\kappa>t\}}\mid\omega]
+   =\E^{v,\omega}\!\left[\Phi(Y)\prod_{e\notin\omega}h_a(u_e(t))\right],
+\end{equation}
+where $\E^{v,\omega}$ denotes the expectation for $Y$. Notice that only finitely many edges have an endpoint visited by $Y$ up to time $t$, and that $h_a(0)=1$. Hence only finitely many factors in the product are different from one. Formula~\eqref{eq:open-cluster-law} holds also when the open cluster of $v$ is finite. When $a=1$ every edge is open at time zero.
+
+\paragraph{\bf The initial reinforced set.}
+Under the joint law of the thresholds and the clocks, condition on the event $\{H\subseteq\omega\}$. Under this conditional law, every attempt on an edge of $H$ succeeds, and the thresholds of the edges which are not in $H$ are still independent, with the geometric distribution above. Hence we obtain exactly the walk with initial reinforced set $H$. As the event $\{H\subseteq\omega\}$ has probability $a^{|H|}$, for every nonnegative functional $\Phi$ of the jump chain one has
+\begin{equation}\label{eq:marked-comparison}
+\begin{aligned}
+ \E_{a,H}^v[\Phi(W)]
+   &=a^{-|H|}\E_a^v\!\left[\Phi(W)\ind_{\{H\subseteq\omega\}}\right]\le a^{-|H|}\E_a^v[\Phi(W)] \qquad\mbox{\color{blue}(as $\Phi\ge0$)}.
+\end{aligned}
+\end{equation}
+Taking $\Phi$ to be the number of visits to $C_x$, we see that it is enough to prove~\eqref{eq:mainGreen} for $H=\varnothing$. On the other hand, when we look at the walk from a given time onwards, the number of edges reinforced in the past can be large, and the factor $a^{-|H|}$ is too expensive. We next obtain a comparison in which only the edges of the past which are met by the fresh walk play a role.
+
+\subsection{Change of measure at a restart}\label{sec:cut-intro}
+
+Let $a<1$, and consider an unreinforced edge. We average the function $h_a$ which appears in~\eqref{eq:open-cluster-law} over the two possibilities, open or closed, for this edge at time zero. The probability that its first crossing requires more than $s$ units of endpoint time is
+$$
+                  a e^{-s}+(1-a)h_a(s)=e^{-as}.
+$$
+For $a=1$ this probability is simply $e^{-s}$. Hence the first crossing has density $ae^{-as}$ with respect to the endpoint time, and the later crossings occur at rate one. This gives a direct derivation of the change of measure formula in~\cite[Proposition~1.4]{CT}, which we now recall.
+
+Let $\edges_t$ be the set of edges crossed by time $t$, and let $\ell_e$ be the time of the first crossing of $e$, with $\ell_e=\infty$ if $e$ is never crossed. Set
+$$
+ T_e(t)=\int_0^{t\wedge\ell_e}\ind_{\{X_s\text{ is an endpoint of }e\}}\,\dd s,
+ \qquad F_t=|\edges_t\setminus H|,\qquad
+ S_t^H=\sum_{e\notin H}T_e(t).
+$$
+Let $\F_t=\sigma(X_s:0\le s\le t)$, and denote by $\PP_1^v$ the law of the walk which crosses every edge at rate one. For a stopping time $\sigma$ which is bounded by a deterministic time, or by a fixed jump time $\zeta_n$, one has
+\begin{equation}\label{eq:law}
+ \frac{\dd\PP_{a,H}^v}{\dd\PP_1^v}\bigg|_{\F_\sigma}
+     =a^{F_\sigma}\exp\{(1-a)S_\sigma^H\}.
+\end{equation}
+In fact, consider the density of the path up to a fixed time $t$. An edge which is unreinforced at time zero contributes $ae^{-as}$ if it is crossed and $e^{-as}$ otherwise, where $s=T_e(t)$. For the walk with rate one on every edge, the corresponding factor is $e^{-s}$ in both cases. All the factors after the first crossing cancel, and so do those of the edges in $H$. Taking the product over the edges gives~\eqref{eq:law} at time $t$. At time $\zeta_n$ the product ends at the $n$-th jump. In both cases, integrating over the rest of the path gives the density on $\F_\sigma$.
+
+We now compare the law $P=\PP_a^v$ of the fresh walk with the law $P_H=\PP_{a,H}^v$ of the walk with initial reinforced set $H$, both restricted to $\F_\sigma$. Set $J_H=|\edges_\sigma\cap H|$ and $U_H=\sum_{e\in H}T_e(\sigma)$. Dividing the two densities given by~\eqref{eq:law}, we obtain
+\begin{equation}\label{eq:cut}
+ \frac{\dd P_H}{\dd P}=a^{-J_H}\exp\{-(1-a)U_H\}.
+\end{equation}
+Under $P$, each edge of $H$ is crossed at rate $a$ until its first crossing. Hence the compensator at time $\sigma$ of the number of these first crossings is $aU_H$, and $\E_a^v[J_H]=a\,\E_a^v[U_H]$. Both quantities are integrable, since the degrees are bounded and $\zeta_n$ has finite mean. Recall that the relative entropy, also known as Kullback--Leibler divergence, is $\Ent(P\Vert P_H)=\int\log(\dd P/\dd P_H)\,\dd P$. Using~\eqref{eq:cut}, one has
+\begin{equation}\label{eq:ent}
+\begin{aligned}
+ \Ent(P\Vert P_H)&=\E_a^v\big[J_H\log a+(1-a)U_H\big]\\
+ &=\big(\log a+a^{-1}-1\big)\,\E_a^v[J_H] \qquad\mbox{\color{blue}(as $\E_a^v[J_H]=a\,\E_a^v[U_H]$)}\\
+ &=J(a)\,\E_a^v[J_H],\qquad\qquad
+ \mbox{where} \qquad J(a)=a^{-1}-1+\log a.
+\end{aligned}
+\end{equation}
+Notice that each edge of $H$ is counted only once in $J_H$, and that $J(a)=\tfrac12(1-a)^2+O(|1-a|^3)$ as $a\uparrow1$.
+Next we relate $P$ to $P_H$. Let $A$ be an event with $P(A)\ge p>0$. Jensen's inequality, applied on $A$ and on $A^c$ (this is the so-called log sum inequality, see~\cite[Section~2.7]{CoTh06}), gives $\Ent(P\Vert P_H)\ge-P(A)\log P_H(A)-\log 2$. In particular,
+\begin{equation}\label{eq:binary}
+ P_H(A)\ge \exp\{-(\Ent(P\Vert P_H)+\log 2)/p\}.
+\end{equation}
+Suppose now that $\sigma$ is at most the time of the $m$-th jump, and at most the first exit time from a set of vertices $E_0$. Then every edge counted by $J_H$ is crossed by a jump from one of its endpoints which lies in $E_0$. Denote by $\mathcal V(H)$ the set of the endpoints of the edges of $H$. From~\eqref{eq:ent} we deduce
+\begin{equation}\label{eq:entropy-green}
+ \Ent(P\Vert P_H)\le J(a)\!
+   \sum_{u\in E_0\cap \mathcal V(H)}\sum_{j=0}^{m-1}\PP_a^v(W_j=u).
+\end{equation}
+The relative entropy can only decrease if we forget the times between the jumps, by Jensen's inequality for conditional expectations (see also the chain rule for relative entropy in~\cite[Section~2.5]{CoTh06}). Hence the same bound holds for the jump chain stopped at the corresponding time. We use~\eqref{eq:entropy-green} as follows. At a given time we condition on the past, and we take the current vertex as $v$ and the set of the edges reinforced so far as $H$. In Subsection~\ref{sec:entrance-proof} we show that, at suitably chosen times and at scale $r$, the sum in~\eqref{eq:entropy-green} is at most $C\log r$. Then~\eqref{eq:binary} implies that an event which has probability at least $p$ for the fresh walk has probability at least $2^{-1/p}r^{-CJ(a)/p}$ for the walk which keeps its past.
+
+\section{Transience on periodic lattices}\label{sec:periodic-start}
+In this section we prove Theorem~\ref{main}~a). We first describe the strategy. At a given time we consider two walks which start from the current vertex: the walk which keeps its past, and a fresh walk. When the two walks are driven by the same proposals, defined below, they can disagree for the first time only at an edge which is reinforced for one of them and not for the other. Hence the expected number of visits of the fresh walk to the endpoints of these edges controls the probability that the two walks agree. Conversely, once the displacements of the walk on successive time intervals can be compared with independent fresh walks, an approximation by Brownian motion gives a bound on the expected number of visits to a cell. We prove these two implications together, by induction on the number of steps. The second ingredient is a spatial estimate. At the positions where we attempt a restart, the part of the past range which is close to the walk must be small, in a weighted sense which we make precise below. Subsections~\ref{sec:occ}--\ref{sec:periodic-end} are devoted to this estimate, which has to hold even when the walk leaves the region under consideration and returns to it later.
+
+\subsection{The lazy walk, coordinates and the inductive estimates}\label{sec:setup}
+
+We first define a  lazy walk which is driven by the so-called  proposals.
+Fix $1/2\le a\le1$. We now give a discrete-time version of the construction of Subsection~\ref{sec:opening}, which allows us to run several walks with the same randomness. Set $M=2\max_v\deg(v)$. Denote by $\deg(i)$ the degree of $(0,i)$, which is the same as the degree of $(x,i)$ for every $x$. For each type $i$, label the edges incident to $(0,i)$ by distinct integers from $1$ to $M$, and use the same labels at $(x,i)$ by translation. At each time $j=1,2,\ldots$ we draw, for every $i\in I$, a label which is uniform in $\{1,\ldots,M\}$ and a number which is uniform in $[0,1]$. All these random variables are independent. We call the collection of these pairs, one for each type, the \emph{proposal} at time $j$. A walk which is at $(x,i)$ uses the pair of type $i$, as follows.
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=2pt]
+\item If the label is the label of a reinforced edge, the walk crosses this edge.
+\item If the label is the label of an unreinforced edge, the walk crosses this edge when the uniform number is at most $a$.
+\item In all the other cases the walk remains at $(x,i)$.
+\end{itemize}
+Hence at each time the walk either crosses an edge or stays put, and we call it the \emph{lazy walk}. We call \emph{step} each unit of time of the lazy walk, and \emph{jump} a step in which the walk crosses an edge. For each unreinforced edge, the number of attempts up to and including the first one whose uniform number is at most $a$ has the geometric distribution of $K_e$. Equivalently, one can attach in advance to each edge an independent sequence of uniform numbers, and read them in order from either endpoint.
+
+Throughout this section, $X_j$ denotes the position of the lazy walk at time $j$. We write $\PP$ and $\E$, with no indices, for the probability and the expectation on the probability space which carries the proposals and all the other random objects that we introduce. The starting vertex and the edges which are reinforced at time zero will be clear from the context. Between two jumps the set of reinforced edges does not change, hence the edge which is crossed at the next jump is chosen with probability proportional to its current weight. At each step, the conditional probability that the walk crosses an edge is at least $a/M$. Set $\tau_0=0$ and let $\tau_n$ be the time of the $n$-th jump. These times are finite almost surely, and $(X_{\tau_n})_{n\ge0}$ has the law of $W$. As the jump times are distinct, for each cell $x$ one has
+$$
+ \sum_{n\ge0}\ind_{\{\pi X_{\tau_n}=x\}}\le
+ \sum_{j\ge0}\ind_{\{\pi X_j=x\}} .
+$$
+
+We next give a second construction of the process, which we use on the nearest-neighbour lattice $\Z^d$, in every fixed dimension $d\ge4$. In this construction the walk jumps at each step. For each jump we use an independent sequence of independent pairs, each consisting of a uniformly chosen neighbour and a uniform number in $[0,1]$. We read the pairs in order, until the proposed edge is reinforced or its uniform number is at most $a$; the walk then crosses this edge. This gives the correct law of the jump, and different jumps use independent sequences. In this construction there is only one type, $X_j=W_j$, and for $a=1$ the covariance of one step is $\Gamma=\Id/d$. We use the estimates below for this construction as well. Hence a step corresponds to one proposal in the first construction, and to one jump of the walk in the second. We refer to the first construction as the lazy walk and to the second as the jump chain. In both cases we call proposal the collection of the random variables used at a given step.
+
+
+\paragraph{\bf Coordinates.}
+We fix a system of coordinates once and for all, using the lazy walk with $a=1$. Write $X_n=(\pi X_n,i_n)$. For $a=1$, the type $i_n$ is itself a Markov chain on $I$, because the graph is invariant under translations of the cells. Its transition matrix $P$ is symmetric and irreducible, and the probability of staying at the same type is at least $1/2$. Denote by $b(i)$ the mean displacement of the cell coordinate in one step from a vertex of type $i$. Pairing each edge with its reverse, we see that the mean of $b$ with respect to the uniform measure on $I$ is zero. Hence we can solve $(\Id-P)\chi=b$ on the finite set of types. It follows that, for $a=1$, the process $\pi X_n+\chi(i_n)$ is a martingale, which differs from the cell coordinate by the bounded term $\chi(i_n)$. Let $\Gamma$ be the average, with respect to the uniform measure on $I$, of the conditional covariance matrices of the increments of this martingale. We claim that $\Gamma$ is positive definite. In fact, if a linear functional has zero variance under this average, then it takes the same value at the two endpoints of every edge, after the correction by $\chi$. As the graph is connected, the functional vanishes on all the translations of the lattice. Using the convergence to equilibrium of the finite chain $(i_n)$ and the orthogonality of the martingale increments, one has
+$$
+ n^{-1}\Cov^i(\pi X_n)=\Gamma+O(n^{-1/2})
+$$
+uniformly in the starting type $i$, since the bounded term $\chi$ changes the covariance by at most $O(\sqrt n)$. For the jump chain on $\Z^d$ with $a=1$, the covariance is exactly $n\Id/d$. Set $Y_n=\Gamma^{-1/2}\pi X_n$ and $\Lambda=\Gamma^{-1/2}\Z^d$. From now on we work in these coordinates. We use $B(x,r)$ to denote the closed Euclidean ball with centre $x$ and radius $r$, and $B_r=B(0,r)$; when we deal with sets of cells, these balls are intersected with $\Lambda$. Let $J\ge1$ be a bound on the length of a step in these coordinates. The distance between distinct points of $\Lambda$ is bounded from below by a positive constant. In particular a ball of radius $r$ contains $O((1+r)^d)$ cells.
+
+ Next, we bring the types together.
+Consider the finite graph with vertex set $I$, in which two distinct types are joined by an edge if there are two neighbouring vertices of $G$ with these types. We call it the \emph{type graph}. It is connected, because $G$ is connected. Fix a spanning tree of the type graph and one of its vertices, which we call the root type. There exist an integer $L_0\ge1$ and a constant $c_G>0$, which does not depend on $a\ge1/2$, such that the following holds. In any $L_0$ consecutive steps there is an event, which depends only on the proposals of these steps and has probability at least $c_G$, on which every walk has the root type at the end, regardless of its past. To define this event, at each of these steps we require that the pair of each type different from the root proposes a prescribed edge towards its parent in the spanning tree, with uniform number at most $1/2$, and that the label of the root type is not the label of an edge, so that a walk of root type stays put. We call these $L_0$ steps a \emph{synchronisation block}, and we say that the block is \emph{successful} if this event occurs. If there is only one type, no synchronisation is needed. For the jump chain we use blocks of length one, with no requirement on the proposal. Finally, notice that two walks which have the same type, and whose sets of reinforced edges coincide after a translation which maps the current vertex of the first to the current vertex of the second, make the same move when they use the same proposal.
+
+
+Consider a fresh walk and a deterministic time $i\le n$. The \emph{walk restarted at time $i$} coincides with the original walk up to time $i$. After time $i$ it evolves as a fresh walk from the vertex occupied at time $i$, i.e.~it forgets the edges reinforced before time $i$, and it uses the same proposals as the original walk.
+
+\begin{mdframed}[style=result]
+\begin{dfn}[The restart estimate $\mathsf S(n)$]
+We say that $\mathsf S(n)$ holds if, for every starting type and every deterministic time $i\le n$, the following holds for a fresh walk and the walk restarted at time $i$. The maximum, over the times up to $n$, of the Euclidean distance between the cell positions of the two walks in the $Y$ coordinates is at most $n^{.06}$, except on an event of probability at most $n^{-200}$.
+\end{dfn}
+\end{mdframed}
+
+
+When we study the walk inside a ball, we have to take into account that the walk can leave the ball and enter it again later, after having reinforced edges outside. As we need estimates which are uniform over what happens outside the ball, we consider the following process. The \emph{local walk} in $B(u,4b)$ has one position per step, which is a vertex of the ball; the time spent outside the ball is not counted. It evolves as follows.
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=2pt]
+\item It starts either at a vertex of the ball with no reinforced edge, or just after an entry in the ball, in which case only the entry edge is reinforced.
+\item At each step taken from a vertex of the ball it follows the usual rule, and in particular it may stay put.
+\item When it crosses an edge which leaves the ball, this edge becomes reinforced. An edge which enters the ball, called the entry edge, is then chosen immediately. It becomes reinforced, and the position of the local walk at the next step is its endpoint in the ball.
+\end{itemize}
+We call the rule which chooses the entry edges the \emph{re-entry rule}. It may depend on the proposals used so far and on additional independent randomness. The \emph{range} of the local walk is the set of distinct cells that it has visited in the ball. We do not require the graph restricted to the ball to be connected, and we observe the local walk up to an arbitrary fixed finite number of steps.
+
+We also consider the local walk in a smaller ball which is contained in the interior of $B(u,4b)$. If we observe the local walk of the large ball only while it is in the small ball, we obtain a local walk in the small ball, for a suitable re-entry rule. This holds through every observed visit to the small ball, up to a possible final period during which the walk is outside the small ball. To see this, we use two independent families of proposals, the first for the steps taken from the vertices of the small ball, the second for the steps taken outside it. The second family, together with the edges reinforced outside the small ball and the re-entry rule of the large ball, plays the role of the re-entry rule of the small ball. If after an exit the walk does not return to the small ball before the finite time horizon, we may choose the re-entry arbitrarily. A failure of one of the properties defined below, once it has been observed on an initial piece of the path, remains a failure after this extension. The time before the first entry in the small ball is treated in the same way. Moreover, since each step has length at most $J$, a piece of path of $o(b)$ steps which starts at distance of order $b$ from the boundary of the small ball stays inside it. For such a piece, the local walks in the two balls visit the same sites and use the same proposals, and hence they give the same outcome for the properties defined below. In particular, the local walk keeps track of all the reinforced edges which are incident to a vertex from which it takes a step, including the entry and the exit edges.
+
+Denote by $\F_j$ the $\sigma$-algebra generated by the initial data, by the additional randomness of the re-entry rule and by the proposals used up to time $j$. Conditionally on $\F_j$, the next proposal has its original law. The same holds when $j$ is replaced by a stopping time.
+
+
+Fix
+$$
+ \eta=\frac{1}{1000d^2},\quad P_* =10^6d^4,\quad \rho=1/100,
+ \quad r_b=\lceil b^\eta\rceil,\quad h_b=\lceil b^{.04}\rceil,
+ \quad p_b=.75+1/\log b .
+$$
+The constants $C_0,K,C_*>0$ and the integers $k_0,k_1$ which appear below do not depend on $b$. They are chosen at the end of Subsection~\ref{sec:entrance-proof} and in Subsection~\ref{sec:periodic-end}. Set $M_b=\lceil C_0 b^2\log b\rceil$. We stop the local walk in $B(u,4b)$ at its $M_b$-th visit to $B(u,b)$, where each step spent in $B(u,b)$ counts as a visit, including the steps at which the walk stays put. We call this stopping time the \emph{visit limit}, and we set it equal to infinity if there are fewer than $M_b$ visits. To measure how much of the past range lies close to a point $x$, we define the \emph{potential} at $x$ of a set $A$ of cells by
+$
+ V(A,x)=\sum_{y\in A}(1+|y-x|)^{-2}.
+$
+Let $A_j$ be the range of the local walk up to time $j$. We say that the step $j$ is \emph{good at scale $b$} if
+$V(A_j\cap B(Y_j,\rho b),Y_j)\le K\log b$, i.e.~if the part of the past range which is close to the current position has small potential. A \emph{window} of length $h$ is a set of $h$ consecutive steps.
+
+\begin{mdframed}[style=result]
+\begin{dfn}[The good-steps estimate $\mathsf D(b)$]
+We say that $\mathsf D(b)$ holds if, for every centre $u$ and every re-entry rule, the local walk in $B(u,4b)$ satisfies the following two properties, except on an event of probability at most $b^{-P_*}$. Both properties concern the windows which start when the walk is in $B(u,b)$ and end strictly before the visit limit.
+\begin{enumerate}[label={\rm (D\arabic*)}, leftmargin=*, itemsep=0pt, topsep=2pt]
+\item In every window of length $h_b$, at least a fraction $p_b$ of the steps are good at scale $b$.
+\item There are at most $k_1$ balls of radius $r_b^d$ centred at points of $\Lambda$, called exceptional balls, such that in every window of length $h_{r_b}$ which starts outside them at least the same fraction $p_b$ of the steps are good at scale $b$.
+\end{enumerate}
+\end{dfn}
+\end{mdframed}
+Notice that {\rm (D2)} uses shorter windows than {\rm (D1)}. A failure of $\mathsf D(b)$ is observed as soon as a window of length $h_b$ violates {\rm (D1)}, or as soon as the starting points of the completed windows of length $h_{r_b}$ which do not contain the required fraction of good steps cannot be covered by $k_1$ exceptional balls. Only finitely many centres are relevant for the exceptional balls. Moreover a failure, once observed, persists. Hence it is enough to prove $\mathsf D(b)$ for local walks observed up to a finite time horizon, and then let the horizon tend to infinity.
+
+
+The induction runs over an integer $N$, which we call the stage. At stage $N$ we prove $\mathsf S(N)$ and, if $N=100R^2$ for an integer $R\ge R_0$, where $R_0$ is the initial scale, which is fixed in Subsection~\ref{sec:periodic-end} (see the paragraph on the initial scales in Subsection~\ref{sec:occ}), we prove $\mathsf D(R)$ and then the following estimate.
+
+\begin{mdframed}[style=result]
+\begin{dfn}[The local comparison at scale $R$]
+Fix an integer $1\le m_R\le M_R$ and stop the local walk at its $m_R$-th visit to $B(u,R)$; we call this time the \emph{reduced visit limit}. At every visit to $B(u,R/4)$ before the reduced visit limit, compare the local walk with a fresh walk which starts from the vertex visited and uses the same proposals. The comparison fails if the distance between the two walks exceeds $R^{.13}$ during the next $R^2$ steps, while the walk is within distance $R/2$ of the cell where the comparison started and before the reduced visit limit. We say that the local comparison at scale $R$ holds if the probability that at least one of these comparisons fails is at most $R^{-400}+m_R R^{-200}$.
+\end{dfn}
+\end{mdframed}
+Notice that this is a bound on a probability for the local walk observed from its start. In particular it takes into account the history of the walk before each comparison begins. We prove below that the estimates needed at stage $N$ follow from estimates which belong to strictly earlier stages. The order in which the estimates are used is summarised at the end of Subsection~\ref{sec:periodic-end}.
+\subsection{Comparison with Brownian motion on a finite time horizon}
+\begin{mdframed}[style=result]
+\begin{lem}\label{bm}
+Assume that $\mathsf S(j)$ holds for $j\le n_0$. For $a\le1$ sufficiently close to one, there is a deterministic matrix $Q$ with $.9\Id\le Q\le1.1\Id$ such that the following holds for every starting type and all sufficiently large $m\le n_0$. A fresh walk can be coupled with a Brownian motion $B^Q$, whose covariance matrix at time $t$ is $tQ$, in such a way that
+$$
+\PP\left(\sup_{0\le t\le m}|Y_t-Y_0-B^Q_t|>m^{.49}\right)\le m^{-15}.
+$$
+Here $Y$ is interpolated linearly between integer times. The matrix $Q$ may depend on $n_0$ and $a$, but how close $a$ has to be to one does not depend on $n_0$.
+\end{lem}
+\end{mdframed}
+\begin{proof}
+For a fresh walk started at $(0,i)$, set $Z_t^i=Y_t-Y_0$ and denote by $I_t^i$ its type at time $t$. All the constants in this proof are independent of $i,m,n_0$ and of $a\in[1/2,1]$, except where we explicitly restrict $a$. The proof is divided into six steps.
+
+\smallskip
+\noindent\textbf{Step 1: fresh walks started from two different types.}
+Consider two fresh walks, started from  types $i$ and $i'$, which use the same proposals. In this step only, we set $h=L_0$, the length of a synchronisation block, and $K=\lfloor m^{.06}\rfloor$. Consider the first $K$ disjoint blocks of length $h$. For all sufficiently large $m$, they are contained in the first $m$ steps. As the blocks are independent, the probability that none of them is successful is at most $(1-c_G)^K\le m^{-205}$. Moreover, we apply $\mathsf S(m)$ to each of the two walks at each of the deterministic times $h,2h,\ldots,Kh$. Hence, with probability at least $1-m^{-205}-2Km^{-200}$, at least one block is successful and, for each of the two walks and each of these times, the distance between the walk and its restart is at most $m^{.06}$. On this event, let $s$ be the end of the first successful block. At time $s$ the two walks have the same type, although their sets of reinforced edges can differ. Consider the two walks restarted at time $s$. After time $s$ they have the same displacements, since they start with no reinforced edges and use the same proposals. Hence the distance between $Z^i$ and $Z^{i'}$ is at most $2Js$ up to time $s$, and at most $2Js+2m^{.06}$ after time $s$. Notice that this argument uses $\mathsf S(m)$ only at deterministic times.
+
+On the complement of this event the distance is at most $2Jm$. The same bound holds for the finitely many values of $m$ for which the blocks are not contained in the first $m$ steps. Hence, for $1\le m\le n_0$ and $2\le p\le300$, one has
+$$
+ \left\|\max_{0\le t\le m}|Z_t^i-Z_t^{i'}|\right\|_p
+ \le C_p\bigl(m^{.06}+m^{1-198/p}\bigr),
+$$
+where $\|\cdot\|_p$ denotes the $L^p$ norm. In particular, the left-hand side is $O(m^{.06})$ for $p=2$ and $O(m^{.34})$ for $p=300$. If there is only one type, the left-hand side is zero.
+
+\smallskip
+\noindent\textbf{Step 2: mean displacement.}
+Set $\mu_m^i=\E[Z_m^i]$. By Step 1, $|\mu_m^i-\mu_m^{i'}|\le C m^{.06}$. For a symmetry $g$ as in~\eqref{sym}, set $A'_g=\Gamma^{-1/2}A_g\Gamma^{1/2}$ and $b'_{g,i}=\Gamma^{-1/2}b_{g,i}$. The image under $g$ of a fresh walk started at $(0,i)$ has the law of a fresh walk started at $g(0,i)$. In fact, $g$ maps each crossed edge, which is reinforced, to its image, and it preserves the transition probabilities, including the probability of staying put. Translating the starting cell to zero and taking expectations, we obtain
+$$
+ \mu_m^{\varphi_g(i)}
+ =A'_g\mu_m^i+\E\bigl[b'_{g,I_m^i}-b'_{g,i}\bigr].
+$$
+The last term is bounded uniformly, as there are finitely many types and symmetries. By~\eqref{sym}, the function $v\mapsto\max_g |(A'_g-\Id)v|$ has a strictly positive minimum on the unit sphere. Applying this to $v=\mu_m^i$, combined with the first bound of this step, we obtain $\max_i |\mu_m^i|\le C m^{.06}$.
+
+\smallskip
+\noindent\textbf{Step 3: the covariance is almost additive.}
+Fix the root type $o$ and write $m=r+s$ with $r,s\ge1$. We couple $Z_m^o$ with the sum of the displacement in the first $r$ steps and the displacement of a fresh walk of length $s$ started from the root type, as follows. First, we restart the walk at time $r$, i.e.~we remove all the reinforcements and continue from the vertex reached. By $\mathsf S(m)$, this costs $O(m^{.06})$ in $L^2$, since on the exceptional event the error is at most $2Jm$. Second, using the same proposals after time $r$, we replace the fresh walk started from the type $I_r^o$ by a fresh walk started from $(0,o)$, and we take its displacement. Conditionally on the proposals up to time $r$, the later proposals have their original law. Hence, by Step 1, this replacement costs $O(s^{.06})$ in $L^2$. The displacement of the fresh walk started from $(0,o)$ depends only on the last $s$ proposals, and it is independent of the displacement in the first $r$ steps. Summarising, the total error is $O(m^{.06})$ in $L^2$ and $O(m^{.34})$ in $L^{300}$, and the same holds for the maximum of the error over the last $s$ steps.
+
+Set $V_m=\Cov(Z_m^o)$ and $v_m(e)=e^\top V_m e$ for $|e|=1$. Recall that centring a real random variable decreases its $L^2$ norm. Projecting the coupled displacements onto $e$, and using the reverse triangle inequality in $L^2$ combined with the independence of the two pieces, we obtain
+$$
+ \left|\sqrt{v_m(e)/m}-\sqrt{(v_r(e)+v_s(e))/m}\right|\le C m^{-.44}.
+$$
+Choose $r=\lfloor m/2\rfloor$ and $s=m-r$. The second square root lies between $\sqrt{v_r(e)/r}$ and $\sqrt{v_s(e)/s}$, i.e.~between the normalised standard deviations of the two halves. We iterate this splitting until all the lengths are at most a given $m_0\ge2$. Each half has length at most $2m/3$ when $m\ge2$, so the sum of the errors along any branch of the splitting is at most $C m_0^{-.44}$. Taking $m_0=2$, and using that the steps are bounded, we get $\|V_m\|\le Cm$ for every $m$. To obtain the bounds on $Q$ in the statement, we choose $m_0$ large. For $m>m_0$, the lengths at which the splitting stops lie between $\lfloor m_0/2\rfloor$ and $m_0$. For $a=1$, the normalised covariances at these lengths are uniformly close to $\Id$, by the estimate on $\Cov^i(\pi X_n)$ in the paragraph on the coordinates. At these finitely many lengths the covariances are continuous in $a$. Hence, taking $a$ close enough to one, $V_m/m$ lies between $.9\Id$ and $1.1\Id$ for every $m>m_0$, uniformly in $n_0$. Finally, the bound $\|V_m\|\le Cm$ allows us to square the last display, which gives
+$$
+                 \|V_{i+j}-V_i-V_j\|\le C(i+j)^{.56},\qquad i,j\ge1.
+$$
+For $m\le n\le n_0$ this implies $\|V_m/m-V_n/n\|\le C m^{-.44}$. In fact, write $n=qm+r$ with $0\le r<m$. Concatenating $q$ pieces of length $m$ in a balanced way costs at most $C q m^{.56}$, by summing a geometric series over the levels of the splitting, and adding the remainder costs $Cn^{.56}$. If $r>0$, the remaining normalised error is at most $(r/n)\|V_r/r-V_m/m\|$, and we argue by induction on $n$. With $u=r/m\le1$ and $n\ge m+r$, the coefficient of the normalised remainder is at most $u^{.56}/(1+u)\le1/2$, since $2u^{.56}\le2\sqrt u\le1+u$. We take $Q=V_{n_0}/n_0$ for large $n_0$.
+
+\smallskip
+\noindent\textbf{Step 4: moment bound for the maximum.}
+By Steps 1--3, there is a constant $c_V$ such that $\E[|Z_r^i|^2]\le c_Vr$ for every type $i$. Set $p=300$ and $M_m^i=\max_{0\le t\le m}|Z_t^i|$. We prove $\E[(M_m^i)^p]\le c_Hm^{p/2}$ by induction on $m$, simultaneously for all $i$, where $c_H$ is a constant chosen below. Set $r=\lfloor m/2\rfloor$ and $s=m-r$. Denote by $M'$ the maximum of $|Z^i_t|$ over $t\le r$, by $U=|Z^i_r|$ its value at time $r$, and by $M''$ the maximum of the displacement of the walk restarted at time $r$, which is a fresh walk started from the type reached at time $r$. As the proposals after time $r$ are independent of $\F_r$, the induction hypothesis gives $\E[(M'')^p\mid\F_r]\le c_Hs^{p/2}$. Write $M=M_m^i$. On the event that the estimate $\mathsf S(m)$ for the restart at time $r$ holds, one has
+$$
+ M\le\max\{M',U+M''+m^{.06}\},\qquad U\le M'.
+$$
+Choose $L\ge1$ with $12^pc_V/L\le1/4$, and set $b=\sqrt{Lm}$. If $M$ exceeds each of $6M'/5$, $6M''/5$ and $12b$, then $U>b$ and $M''\ge M/12$, by the last display and $m^{.06}\le b$. Hence, on the same event,
+$$
+ M^p\le (6/5)^p((M')^p+(M'')^p)+(12b)^p+12^p U^2(M'')^p/b^2.
+$$
+We take expectations, using the conditional moment bound on $M''$. For $m\ge2$, both $r$ and $s$ are at most $2m/3$. Hence the first term is at most $2(24/25)^{150}c_Hm^{150}\le c_Hm^{150}/4$. The term with $U^2(M'')^p$ is at most $c_Hm^{150}/4$, by $\E[U^2]\le c_Vm$ and the choice of $L$. On the complement of the event above we use $M\le Jm$, which contributes at most $J^{300}m^{100}$. Choosing $c_H$ so large that it absorbs this term and $(12b)^p$, and that the bound holds for $m=1$, we close the induction. The linear interpolation between integer times does not increase the maximum.
+
+\smallskip
+\noindent\textbf{Step 5: decomposition into independent pieces.}
+Set $k=\lfloor m^{.20}\rfloor$ and $l=\lfloor m/k^2\rfloor$. On the first $k^2l$ steps, we couple the walk with the concatenation of $k^2$ independent fresh walks of length $l$ started from the root type, which we call pieces. First, we replace the starting type by the root type, as in Step 1. Then, at each of the times $l,2l,\ldots$, we restart the remaining part of the walk from the vertex reached, and we replace its type by the root type, using the proposals which have not been used yet. After each replacement, the remaining walk started from the root type is a function of the proposals in a deterministic final time interval, whose length is between $l$ and $m$. All the failure probabilities are evaluated under the original law of the proposals. By the restart estimate and Step 1, the total error is $O(k^2m^{.06})$, except on an event of probability $O(k^2 l^{-198})$. The $k^2$ pieces use disjoint sets of proposals, hence they are independent. By Step 2, subtracting their means costs $O(k^2 l^{.06})$. The final time interval, which is not covered by the pieces, has fewer than $k^2$ steps.
+
+\smallskip
+\noindent\textbf{Step 6: Gaussian approximation.}
+We divide the pieces into $k$ groups of $k$ consecutive pieces. For each group, we couple the sum of the centred displacements of its pieces, divided by $\sqrt{kl}$, with a Gaussian vector with law $\mathcal N(0,V_l/l)$, in such a way that the mean squared error is $O(k^{-.19})$. To this end, we add to both vectors an independent centred Gaussian noise with standard deviation $\varepsilon=k^{-.10}$. We then replace the summands, one at a time, by Gaussian vectors with the same covariance (this is the so-called Lindeberg method, see~\cite{Cha06}), and we expand the density of the noise up to the second order. This bounds the total variation distance between the two smoothed laws by $Ck^{-1/2}\varepsilon^{-3}=O(k^{-.20})$. In fact, the third derivatives of the density of the noise have $L^1$ norm $O(\varepsilon^{-3})$, and the normalised summands have third moments $O(k^{-3/2})$. We couple the two smoothed vectors so that they coincide with the largest possible probability (this is the so-called maximal coupling, see~\cite{Tho00}), and we then sample the original vectors conditionally on the smoothed ones. The $300$-th moments of both normalised sums are bounded uniformly. This follows by expanding the moments of each centred coordinate, where only the terms with at most 150 distinct indices do not vanish. By H\"older's inequality, the contribution to the squared error of the event on which the two smoothed vectors differ is $O(k^{-.20(1-2/300)})$. Hence the mean squared error, including the noise, is $O(k^{-.19})$. Finally, replacing the covariance of the Gaussian vector by $Q$ costs $O(l^{-.88})$ in mean squared error, by the bound on $\|V_m/m-V_n/n\|$ in Step 3 and the Lipschitz continuity of the square root on the set of matrices between $.9\Id$ and $1.1\Id$.
+
+We choose the couplings of the different groups to be independent, and we interpolate the Gaussian increments by independent Brownian bridges, which gives $B^Q$. The centred errors of the groups have total variance $O(m k^{-.19})=O(m^{.962})$. The displacement of each group, before normalisation, and the maximum of the walk within a group have $L^{300}$ norm $O(\sqrt{kl})=O(m^{.40})$. Here we use Doob's inequality for the centred partial sums of the displacements of the pieces, and the union bound, combined with Step 4, for the maxima of the pieces. The same bound holds for the maximum of the Brownian motion within a group. Hence the probability that any of these quantities exceeds $m^{.47}$ is $O(km^{-21})$. We truncate the errors of the groups at $2m^{.47}$ and centre them. The total bias due to the truncation is at most $Ck m^{.40}m^{-299\cdot .07}=o(1)$. Bernstein's inequality (see~\cite[Section~2.8]{BLM13}) gives probability at most
+$$
+ Cd k\exp\{-c m^{.98}/(m^{.962}+m^{.96})\}
+$$
+that a partial sum of the errors exceeds $m^{.49}/4$. On the final time interval which is not covered by the pieces, the walk moves by at most $Jk^2$, and the maximum of the Brownian motion is below $m^{.47}$ except on an event of exponentially small probability. Notice that it is enough to couple the walk and the Brownian motion at the ends of the groups, because there are $k$ groups and the maxima within the groups are controlled simultaneously. All the remaining errors sum to $o(m^{.49})$. Finally, sampling the original proposals conditionally on the pieces preserves their joint law. This ends the proof of the lemma.
+\end{proof}
+
+\subsection{Bound on the Green function}
+\begin{mdframed}[style=result]
+\begin{lem}\label{green}
+Assume that $\mathsf S(j)$ holds for $j\le n$, and that the local comparison holds at the scales $j$ with $100j^2<n$ above the initial scale $R_0$. For $a\le1$ sufficiently close to one, a fresh walk satisfies
+$$
+ G_n(x)=\sum_{j=0}^n\PP(Y_j-Y_0=x)\le C(1+|x|)^{-2},
+$$
+uniformly in $n$ and in the starting type. The constant $C$ depends only on the graph. In particular, it does not depend on $a$, nor on the constants which appear in the definition of $\mathsf D(b)$, provided that $C_0$ exceeds a fixed constant which depends only on the graph.
+\end{lem}
+\end{mdframed}
+\begin{proof}
+We assume that the walk starts in the cell zero, and we use Lemma~\ref{bm} with $n_0=n$. Let $Q$ be the matrix given by that lemma. We measure the distance from $x$ by $R_t=|Q^{-1/2}(Y_t-x)|$, which we call the radius at time $t$. This choice is fixed throughout the proof of the bound for this $n$. With this choice, each Brownian motion with covariance $Q$ which appears in a comparison becomes a standard Brownian motion. The radius and the Euclidean distance differ by a factor between $.9$ and $1.1$. It is enough to consider $|x|\le Jn$.
+
+Let $J_n$ be the largest power of two which is at most $n^{.15}$. We consider the dyadic scales $j$, i.e.~the powers of two, with $k_*\le j\le J_n$, where $k_*$ is a large fixed constant. The values of $n$ for which $100J_n^2\ge n$ or $J_n<k_*$ are bounded, and for them the bound holds by choosing $C$ large. For each of these scales, set $m_j=\lceil A j^2\log j\rceil$, where $A\le C_0$ is a constant which we fix below. Let $D_j$ be the first time at which either $B(x,j)$ has been visited $m_j$ times, or a failure of the local comparison at scale $j$ with reduced visit limit $m_j$ is observed. All the stopping times of this proof are set equal to $n+1$ if the corresponding event does not occur by time $n$.
+
+Let $U_j$ be the first time at which the walk enters $B(x,4j)$. At that time, among the edges incident to this ball, only the entry edge can be reinforced. Hence, given the past at time $U_j$, the walk observed in $B(x,4j)$ is a local walk, whose re-entry rule is determined by the walk outside the ball. Let $\mathcal E_j$ be the event that the local comparison at scale $j$ fails before the reduced visit limit and by time $n$. The local comparison at scale $j$ gives
+$$
+ \PP(\mathcal E_j\mid\F_{U_j})
+ \le C m_j j^{-190}
+$$
+on $\{U_j\le n\}$. In fact, as long as the walk stays in the region where a comparison is made, the proposals used by the walk and by the local walk coincide, both for the lazy walk and for the jump chain. At the finitely many scales below the initial scale we argue differently: considering the first step at which the walk and the fresh walk differ, the probability that they differ is at most $m_j j^2(1-a)$, and we take $a$ closer to one. Recall that the bound of the local comparison refers to the local walk observed from its first entry.
+
+Let $\gamma$ be the first time at which, for some restart time $i\le n$, the distance between the walk and the walk restarted at time $i$ exceeds $n^{.06}$. By $\mathsf S(n)$ and the union bound, $\PP(\gamma\le n)\le(n+1)n^{-200}$. For a dyadic scale $k$, set $\sigma_k=\min(\gamma,\min_{j\ge k}D_j)$, where the minimum is over the dyadic scales $j$ with $k\le j\le J_n$, and set $\sigma_{2J_n}=\gamma$. In what follows, an event occurs before one of these stopping times if it occurs strictly before it.
+
+\smallskip
+\noindent\textbf{Step 1: crossing a dyadic annulus.}
+Let $r\ge k$ be dyadic, and consider a stopping time $t$ before $\sigma_k$ at which $|R_t-r|\le 2J$. We claim that, conditionally on the past, the probability that the radius reaches a value at most $r/2$ before a value at least $2r$, and before $\sigma_k$, is at most
+\begin{equation}\label{rad}
+                         1/5+C r^{-.01}.
+\end{equation}
+To prove this, set $b=32\cdot 2^{\lceil1.05\log_2 r\rceil}$ and $m=\min(n,\lceil r^{2.01}\rceil)$. If $b\le J_n$, the local comparison at scale $b$ is available. It covers the crossing of the annulus for up to $m\le b^2$ steps, because the walk starts in $B(x,b/4)$ and it moves by less than $b/2$ before and at the crossing. Otherwise we use the restart estimate $\mathsf S(n)$, with $n^{.06}\le C r^{.42}$. In both cases, before $\sigma_k$ the distance between the walk and a fresh walk started at time $t$ from the same vertex is at most $C r^{.42}$. Conditionally on the past at time $t$, the latter is indeed a fresh walk, which we extend with new proposals if necessary. By Lemma~\ref{bm}, combined with $m\ge c_G r$, the total error with respect to the standard Brownian motion is below $\Delta_r=r^{.99}$ for large $r$, except on an event of probability at most $m^{-15}$. Here we used $2.01\cdot .49=.9849$. The linear interpolation of the walk stays in the ball of radius $2r$ until the radius reaches $r/2$. Hence, if the radius reaches $r/2$ within $m$ steps, the Brownian motion hits the sphere of radius $r/2+\Delta_r$ before the sphere of radius $2r+\Delta_r$. The probability of the latter event is
+$$
+ \frac{R_t^{2-d}-(2r+\Delta_r)^{2-d}}{(r/2+\Delta_r)^{2-d}-(2r+\Delta_r)^{2-d}}
+ \le \frac{1}{1+2^{d-2}}+Cr^{-.01}.
+$$
+If the radius reaches $r/2$ after more than $m$ steps, then $m=\lceil r^{2.01}\rceil$ and at time $m$ the Brownian motion is within distance $3r$ of $x$. This has probability at most $Cr^d m^{-d/2}\le Cr^{-.02}$. Notice that these inclusions of events do not involve any conditioning on the event that the walk has not been stopped.
+
+\smallskip
+\noindent\textbf{Step 2: a supermartingale.}
+Set $\alpha=.01$ and choose $K_*$ so large that
+$$
+ K_*\left(\tfrac45 2^\alpha+\tfrac15 2^{-\alpha}-1\right)>\tfrac{15}4 C,
+$$
+where $C$ is the constant in~\eqref{rad}. Then choose $k_*$ large. The function $f(r)=r^{-2}(1-K_*r^{-\alpha})$ is decreasing and comparable to $r^{-2}$ on the scales that we consider, and
+$$
+ p f(r/2)+(1-p)f(2r)\le f(r)
+ \quad\text{for }r\ge2k_*,\quad 0\le p\le1/5+Cr^{-\alpha}.
+$$
+To verify the latter, substitute the definition of $f$ and notice that for $p=1/5$ the function $r^{-2}$ satisfies this relation with equality. We now follow the radius along the dyadic scales. Each time the radius moves from a dyadic value $r$ to $r/2$ or to $2r$, up to an error of at most $2J$ due to the length of a step, we record the new dyadic value. We evaluate $f$ at the recorded value, we set it equal to zero once the walk is stopped, and we stop the procedure when the recorded value is at most a given dyadic $s\ge k$. By~\eqref{rad} and the inequality above, the resulting process is a bounded supermartingale. We start the procedure at the first time at which the radius crosses inwards the largest dyadic value which is at most $\bar R$, where $\bar R$ denotes the radius at time zero. For $\bar R<s$ we use the trivial bound. By optional stopping, we obtain
+\begin{equation}\label{eq:radial-before-stop}
+\PP(\exists t<\sigma_k:R_t\le s)\le C\min(1,s^2/(1+|x|)^2)
+\end{equation}
+for dyadic $s\ge k$. In particular, taking $s=8k$, this bounds $\PP(U_k<\sigma_k)$. By the same argument, after the radius has crossed $4k$ outwards, the conditional probability that it returns to $2k$ before the walk is stopped is at most $f(4k)/f(2k)\le1/2$.
+
+\smallskip
+\noindent\textbf{Step 3: the visit limit is not reached.}
+We next bound the probability that $B(x,k)$ is visited $m_k$ times before $\sigma_{2k}$. Consider the following sequence of times, which we call starts. The first start is the first visit to $B(x,k)$ before $\sigma_k$. Each of the following starts is the first such visit which occurs at least $64k^2$ steps after the previous start. We claim that the conditional probability that there is another start is at most $1-p_*/2$, where $p_*>0$ depends only on the graph. In fact, suppose that during the $64k^2$ steps after a start the walk is not stopped and its radius does not reach $4k$. Then the fresh walk to which it is compared, by the local comparison at the scale $b$ of Step 1 with $r=k$, or by the restart estimate, has displacement at most $8k$. If the interval of $64k^2$ steps is not contained in $[0,n]$, there is no other start. Otherwise, by Lemma~\ref{bm}, the displacement of the fresh walk is larger than $8k$ with probability at least $p_*$. Finally, if the radius reaches $4k$ during the interval and before the walk is stopped, another start requires a return to radius $2k$, which by Step 2 has conditional probability at most $1/2$.
+
+If $B(x,k)$ is visited $m_k$ times before $\sigma_{2k}$, there are at least $(m_k-1)/(64k^2)$ starts. We choose $A$ so large that, given the first start, the probability of this event is at most $k^{-100}$. Combining this with the bound on the failure of the local comparison, given the past at time $U_k$, we obtain
+\begin{equation}\label{eq:radial-stop-diff}
+\PP(\sigma_k<\sigma_{2k})\le C k^{-100}\min(1,k^2/(1+|x|)^2).
+\end{equation}
+Here we used that the event $\{U_k<\sigma_k\}$ is determined by the past at time $U_k$, and that the factor $k^{-100}$ bounds a conditional probability given the past at that time. In particular, we do not need any estimate which is conditional on an arbitrary history of the walk inside the ball.
+
+\smallskip
+\noindent\textbf{Step 4: conclusion.}
+The number of visits to the cell $x$ before $\sigma_k$ is at most $m_k$. We decompose the visits according to the successive stopping times $\sigma_{k_*}\le\sigma_{2k_*}\le\ldots\le\sigma_{J_n}\le\sigma_{2J_n}=\gamma$. The visits between $\sigma_k$ and $\sigma_{2k}$ are at most $m_{2k}$, and they occur only on $\{\sigma_k<\sigma_{2k}\}$. The visits between $\sigma_{J_n}$ and $\gamma$ are at most $n+1$, and they occur only on $\{\sigma_{J_n}<\gamma\}$. The visits after $\gamma$ are at most $n+1$, and they occur only on $\{\gamma\le n\}$. Using~\eqref{eq:radial-before-stop}, \eqref{eq:radial-stop-diff} and the bound on $\PP(\gamma\le n)$, we obtain
+$$
+ G_n(x)\le \frac{C}{(1+|x|)^2}
+ \left(1+\sum_{k_* \le k<J_n}m_{2k}k^{-98}+(n+1)J_n^{-98}\right)+Cn^{-198}.
+$$
+Each term on the right-hand side is at most $C(1+|x|)^{-2}$, as $|x|\le Jn$. Notice that the constant $A$ of the reduced visit limits and the first dyadic scale $k_*$ were chosen depending only on the graph.
+\end{proof}
+
+\subsection{Coupling a walk which keeps its past with a fresh walk}\label{sec:coupled-restarts}
+Fix the stage $N$ of the induction, so that the bound of Lemma~\ref{green} is available for all the time horizons up to $N-1$. By a \emph{continuation} we mean a walk observed from a stopping time onwards, which keeps the edges reinforced before that time. At a stopping time we consider two walks. Each of them is observed while it stays in a region which is specified at that time; the region may be the whole graph. Each walk follows the usual rule up to and including the step at which it leaves its region, or until an interruption, i.e.~a stopping time at which we stop observing it. For each of the two walks, we assume that the cells of the endpoints of all the edges which are reinforced at the starting time belong to its past range.
+
+We next focus on what happens with one attempt.
+Suppose that the two walks have the same type at the current time. Translate each of them so that its current cell is zero, and let $A$ be the union of the translated past ranges of the two walks, each restricted to its region. Consider a third walk, which we call the \emph{reference walk}. It is a fresh walk started from the vertex of the cell zero with the common type. It uses the same proposals as the two walks, for a deterministic number $m'\le N-1$ of steps which is fixed at the time of the attempt, and it is continued after an interruption of the two walks. Conditionally on the whole path of the reference walk, the proposals at different steps are still independent. In fact, the positions of the reference walk determine its reinforced edges before each step, so that conditioning on its path imposes a separate condition on the proposal of each step.
+
+At each visit of the reference walk to $A$, we require that either the label of the proposal is not the label of an edge, so that every walk stays put, or the proposal is an edge with uniform number at most $a$, so that every walk crosses it. Given that the reference walk moves, the conditional probability of this requirement is at least $a$. Given that the reference walk stays put, it is at least
+$$
+ \frac{M-\deg(i)}{M-\deg(i)+(1-a)\deg(i)}\ge a.
+$$
+Outside $A$, the reinforced edges incident to the current vertices of the translated walks coincide, as long as the translated walks agree. For the jump chain, given that the walk jumps to the neighbour $u$, the probability that the first proposed neighbour is $u$, with uniform number at most $a$, is
+$$
+ \frac{a}{2d}\,\frac{\sum_{v\sim x}c(v)}{c(u)}\ge a^2 ,
+$$
+where $c(v)$ is the current rate towards $v$. We require this event at the visits to $A$, and again this forces the walks to agree. In both constructions, when the requirements are satisfied the two walks agree with the reference walk until they are stopped. Consider now an event which depends on the path of the reference walk and has probability at least $p>0$. Using Jensen's inequality and Lemma~\ref{green}, the probability that this event occurs and that all the requirements are satisfied is at least
+\begin{equation}\label{attempt}
+                     p\exp\{-C(1-a)V(A,0)/p\}.
+\end{equation}
+In fact, $-\log(a^2)\le4(1-a)$ for $a\ge1/2$, and the expected number of visits of the reference walk to $A$ is at most $CV(A,0)$.
+
+\begin{mdframed}[style=result]
+\begin{lem}\label{retry}
+Let $m\le N-1$ be large and assume that $\mathsf D(\lfloor\sqrt m/20\rfloor)$ holds. Consider a continuation and a fresh walk which starts from the same vertex and uses the same proposals. Stop both of them when the continuation leaves its region, at an interruption, or after $m$ steps. Set $\bar h=\lceil m^{.035}\rceil$, and suppose that every window of length $\bar h$ which ends strictly before this stopping time contains at least $.65\bar h$ steps at which the potential at the current cell of the past range restricted to the region is at most $B\log m$. Then, if $B$ exceeds a constant which depends only on $K$ and the graph, and if $a\le1$ is sufficiently close to one, depending only on $B$ and the graph, the maximum distance between the cell positions of the two walks up to the stopping time is at most $m^{.05}$, except on an event of probability at most $m^{-450}$. If the assumption on the windows holds on a random event, then $m^{-450}$ bounds the probability that the assumption holds and the distance exceeds $m^{.05}$.
+\end{lem}
+\end{mdframed}
+\begin{proof}
+We first consider the fresh walk, run for $m$ steps. Set $b=\lfloor\sqrt m/20\rfloor$. For large $m$ one has $M_b>m+1$, so that the visit limit is not reached. We apply $\mathsf D(b)$ to the walk observed in $B(u,4b)$, for every cell $u$ within distance $Jm$ of the starting cell. The probability that it fails for some $u$ is at most $C(m+1)^d b^{-P_*}\le m^{-1000}$. For each window of length $h_b$ we use {\rm (D1)} with centre at the cell where the window starts. Hence at least a fraction $.75$ of its steps are good at scale $b$. At a good step, the part of the past range within distance $\rho b$ of the walk has potential at most $K\log b$, and the rest of the past range has at most $m+1$ cells, each of which contributes at most $(\rho b)^{-2}$. Adding the two contributions, the potential of the whole past range is at most $C(K+1)\log m$ at these steps. Dividing each window of length $\bar h$ into windows of length $h_b$, we obtain at least $.70\bar h$ such steps in each complete window of length $\bar h$.
+
+We now describe the coupling. We wait for the first step at which, for both walks, the potential of the past range is at most the logarithmic bound prescribed above. We call this waiting period a \emph{search}. At that step we start a synchronisation block of length $L_0$. If the walks are stopped during the block, the comparison ends. If the block is not successful, we start a new search from the end of the block. If the block is successful, the two walks have the same type. We then translate each of the two walks, together with its set of reinforced edges, so that the two current vertices coincide. During the block each walk moves by at most $JL_0$ and adds at most $L_0$ cells to its range. Hence, by the triangle inequality, the potential of the union of the two translated past ranges is at most $C'(B+1)\log m$, where $C'$ depends only on the graph. After the block we make an attempt, as described above, and we use~\eqref{attempt} with $p=1$. We start a new search at the first step at which the increments of the two translated walks, types included, differ. The conditional probability that the block is successful and that no further search is needed is at least
+$$
+                 c_G m^{-CC'(B+1)(1-a)}\ge m^{-.001}
+$$
+for $a\le1$ sufficiently close to one and large $m$. If the block is cut short by the stopping time, the event that the block is successful can still be defined, by extending the proposals up to the end of the block, and the lower bound holds. Notice that the decision to start a new search depends only on the proposals revealed up to that time.
+
+Iterating this bound at the starting times of the successive blocks, the probability that $\lceil m^{.003}\rceil$ of them are followed by a new search is at most $\exp(-m^{.002})$. On the events on which the assumptions on the windows hold for the two walks, each search lasts at most $\bar h$ steps, including a search which is cut short by the stopping time. The two walks can make different moves only during a search, during its synchronisation block, or at the first step at which they disagree after the block. At all the other steps their increments coincide. Hence, when fewer than $\lceil m^{.003}\rceil$ new searches are needed, the distance between the two walks is at most
+$$
+ 2J(\bar h+L_0+1)(1+\lceil m^{.003}\rceil)<m^{.05}.
+$$
+Notice that all the conditional probabilities above were evaluated at the starting time of each attempt, before restricting to the events on which the assumptions on the windows hold. This gives the last assertion of the lemma.
+\end{proof}
+
+We next focus on the proof of $\mathsf S(N)$.
+We repeat the argument of Lemma~\ref{retry} with $m=N$. The bound for the windows uses $\mathsf D(\lfloor\sqrt N/20\rfloor)$, which belongs to an earlier stage, as $100\lfloor\sqrt N/20\rfloor^2\le N/4$. For a restart at a time $i\ge1$, the number of steps left in~\eqref{attempt} is at most $N-1$. To bound the potential in the windows, we extend the fresh walk which starts at time $i$ to a walk of length $N$, and we apply the bound for the windows of a fresh walk both to this walk and to the original one. For $i=0$ the two walks coincide.
+
+We now focus on the proof of the local comparison at scale $j$.
+Suppose that $N=100j^2$ and that $\mathsf D(j)$ has been proved. We use Lemma~\ref{retry} with $m=j^2$, where the region is the ball of radius $j/2$ centred at the cell where the comparison starts, which lies in $B(u,j/4)$. At a step which is good at scale $j$, the part of the past range at distance larger than $\rho j$ has potential at most $M_j/(\rho j)^2$. Moreover, the windows of length $\bar h$ can be divided into windows of length $h_j=o(\bar h)$. We sum the bound of Lemma~\ref{retry}, in the form of its last assertion, over the at most $m_j$ comparisons which start before the reduced visit limit, and we add the probability $j^{-P_*}$ that $\mathsf D(j)$ fails. This gives the local comparison at scale $j$, since $j^{.10}<j^{.13}$.
+
+We next perform a comparison with Brownian motion from a stopping time.
+Finally, suppose that the walk is interrupted as soon as the assumption on the windows of Lemma~\ref{retry} is violated. Then Lemmas~\ref{retry} and~\ref{bm} give the following. Conditionally on the past at a stopping time, the walk can be coupled with a Brownian motion with covariance $Q$ so that, up to the stopping time of Lemma~\ref{retry}, their distance is at most $m^{.492}$, except on an event of probability at most $m^{-6}$. To obtain this, we compose the coupling of Lemma~\ref{retry} with the coupling of Lemma~\ref{bm} for the fresh walk. We use the same matrix $Q$ throughout stage $N$, namely the one given by Lemma~\ref{bm} for the time horizon $N-1$. We also remark that a window can be divided successively into pieces, where the length of each piece is chosen according to the cell at which the piece starts. If the complete pieces have length at most $O(m^{.03})$, and each of them contains a fraction $.75$ of steps with small potential, then the last, incomplete piece has length $o(\bar h)$ and can be discarded.
+
+\subsection{Two occupation estimates}\label{sec:occ}
+\begin{mdframed}[style=result]
+\begin{lem}\label{site}
+Let $1/2\le a\le1$, and consider the walk after a stopping time, with an arbitrary set of edges reinforced in the past. For any fixed $A$ and all sufficiently large $h$, the following holds. During the next $h$ steps, in which the walk follows the usual rule, no cell is visited more than $h^{.6}$ times, except on an event of conditional probability at most $h^{-A}$.
+\end{lem}
+\end{mdframed}
+\begin{proof}
+We first show that for each vertex $v$ there is a bounded function $g$ such that
+$$
+ \sum_{y\sim x}(g(x)-g(y))=\ind_{\{x=v\}},
+ \qquad \sum_{\{x,y\}}(g(x)-g(y))^2\le C',
+$$
+where the second sum is over the edges of the graph, and $C'$ depends only on the graph. In particular, the bounds are uniform in $v$. On $\Z^d$, the value at zero of a finitely supported function is bounded by a constant times the square root of its nearest-neighbour Dirichlet energy. This follows from the Fourier inversion formula and the Cauchy--Schwarz inequality, as the reciprocal of $2\sum(1-\cos\theta_i)$ is integrable. On a periodic lattice we argue as follows. For each type, we connect the vertex of that type in the cell zero to its translates by the coordinate unit vectors, by fixed finite paths in the graph. Each edge belongs to at most a fixed number of translates of these paths. Summing the increments of the function along these paths, and using the Cauchy--Schwarz inequality, we obtain the same inequality on the periodic lattice. Hence the evaluation at $v$ extends to a bounded linear functional on the completion of the finitely supported functions with respect to the Dirichlet energy, and by the Riesz representation theorem it is represented by an element $g$ of this space (see~\cite[Chapter~2]{LP16} for the Dirichlet energy on networks). As the bound on the evaluation is uniform, $g$ is bounded at every site, uniformly in $v$. Testing against the indicators of single vertices gives the first identity.
+
+We now take the stopping time as the origin of time. For each vertex $v$ consider the martingale
+$$
+ \sum_{j<n}\left(
+ \frac{g(X_{j+1})-g(X_j)}{c_j(X_j,X_{j+1})}+
+ \frac{\ind_{\{X_j=v\}}}{m_j}\right),
+$$
+where $c_j$ is equal to $a$ if the edge crossed at step $j+1$ is unreinforced before the step, and to one if it is reinforced or if the walk stays put. Here $m_j=M$ for the lazy walk and $m_j=\sum_{u\sim X_j}c_j(X_j,u)$ for the jump chain. In both constructions, the conditional probability that the walk crosses a given edge is its rate divided by $m_j$. Hence the conditional mean of each term is zero, by the first identity satisfied by $g$. The denominators are bounded from above and from below, uniformly for $a\ge1/2$. If we replace all the $c_j$ by one, the increments of $g$ sum to $g(X_n)-g(X_0)$. The correction is a sum over the steps at which an edge is crossed for the first time, which correspond to distinct edges. Hence its absolute value is at most $C\sqrt h$, by the Cauchy--Schwarz inequality and the bound on the energy of $g$. The increments of the martingale are bounded uniformly. By Azuma's inequality (see~\cite{Azu67}) at $n=h$, the probability that the walk takes $h^{.6}/(2|I|)$ steps from $v$ is at most $\exp(-ch^{.2})$. We sum over the $O(h^d)$ vertices which can be reached, and we take into account the last step.
+\end{proof}
+
+\begin{mdframed}[style=result]
+\begin{lem}\label{log}
+Fix $1.18\le t\le1.35$, $0<\xi<.1$, and at most $J_*$ deterministic centres in $B_{(t-\xi)R}$. Denote by $U_b$ the union of the balls of radius $br$ centred at them, where $r=\lceil R^\eta\rceil$. Let $T$ be a stopping time which is at most the time horizon and the visit limit at scale $R$. Suppose that the following holds for every stopping time before $T$ at which the walk is in $B_{(t+\xi)R}\setminus U_5$, and for every integer $r^2\le m\le4R^2$. Conditionally on the past, the walk can be coupled with a Brownian motion with covariance $Q$, where $.9\Id\le Q\le1.1\Id$, so that their distance is at most $m^{.492}$ during $m$ steps, or until the first among $T$, the exit from $B_{(t+\xi)R}$ and the entry in $U_5$, except on an event of probability at most $m^{-6}$.
+
+Then there exist $D>L>5$, which depend only on $J_*$, $\xi$ and the graph, such that, for each fixed $A>0$ and all sufficiently large $R$, the following holds with probability at least $1-R^{-A}$:
+$$
+ \sup_{z\in B_{(t-\xi/2)R}}
+ \sum_{\substack{j\le T\\Y_j\in B_{tR}\setminus U_L}}
+ \frac{1}{D^2r^2+|Y_j-z|^2}\le C_{\log}\log R ,
+$$
+and the number of steps which appear in this sum is at most $C_{\log}R^2\log R$. The constant $C_{\log}<\infty$ depends only on $A$, $J_*$, $\xi$, $C_0$ and the graph. In particular,  it does not depend on $R$, $T$, $t$ or the positions of the centres. If there are no centres, so that no balls are removed, the result holds also when $r$ is a sufficiently large fixed integer.
+\end{lem}
+\end{mdframed}
+\begin{proof}
+We refer to the balls which form $U_5$ as holes.
+
+\smallskip
+\noindent\textbf{Step 1: the holes are rarely hit.}
+Suppose that the walk starts outside $U_L$, in the region where the comparison holds. We claim that the probability that it hits $U_5$ within $4R^2$ steps, before $T$ and before the exit from $B_{(t+\xi)R}$, is at most
+\begin{equation}\label{hole}
+           C J_*(e^{-cL}+L^{-1})+o(1).
+\end{equation}
+In fact, up to time $m_0=\lceil Lr^2\rceil$, a hit forces the Brownian motion to have displacement at least $Lr/2$, unless the comparison fails. For $s=2^j m_0\le4R^2$ we use a comparison from the same starting time with $m=\min(2s,4R^2)$. If the walk hits $U_5$ during $[s,m]$, the Brownian motion enters a ball of radius $b=5r+m^{.492}+1$ during that time interval. We apply the linear map $Q^{-1/2}$, which turns the Brownian motion into a standard one, and we enlarge the radii by a fixed factor. As $d\ge4$, the probability of ever hitting such a ball from distance $u$ is at most $\min(1,Cb^2/u^2)$ (see~\cite[Section~3.2]{MP10}). Integrating against the Gaussian density at time $s$, we obtain the bound $Cb^2/s$, uniformly in the centre of the ball. The sum of $C(r^2/s+s^{-.016})$ over the dyadic values of $s$ is $C/L+o(1)$, and the probabilities that the comparisons fail sum to $O(m_0^{-6})$. Notice that it is enough to use a separate coupling for each value of $m$.
+
+\smallskip
+\noindent\textbf{Step 2: the number of excursions.}
+We call excursion a piece of path which starts when the walk enters $B_{tR}\setminus U_L$ before $T$, and ends at $T$ or at the first exit from $B_{(t+\xi/2)R}$. After an exit, a new excursion starts at the next entry. We say that an excursion is successful if it ends at $T$ or if it contains $R^2$ visits to $B_R$. Each excursion is successful with probability at least $p_\xi>0$. In fact, consider the event that for $R^2$ units of time the Brownian motion stays within distance $\xi R/8$ of the segment from the starting point to zero, moving along it linearly, and that it stays within the same distance of zero for another $R^2$ units of time. By scaling, by the fact that Brownian motion stays close to a given continuous path with positive probability (a consequence of the Cameron--Martin theorem, see~\cite[Section~1.4]{MP10}), and by compactness in the starting point and in the covariance, this event has a probability which is bounded from below uniformly. We subtract~\eqref{hole} and the probability that the comparison fails, and we choose $L$ large. Whether an excursion is successful is known when it ends, and the number of successful excursions is at most $C_0\log R+2$, by the visit limit. We extend the sequence of excursions by declaring successful all the excursions after the last one. Iterating the bound on the conditional exponential moments of the negatives of the indicators of success, we obtain
+$$
+ \PP(\text{at least }n\text{ excursions})\le
+ \exp\{C_0\log R+2-(1-e^{-1})p_\xi n\}.
+$$
+Hence there are at most $C_1\log R$ excursions, except on an event of probability at most $R^{-A-2}$. After the first excursion, every entry is within distance $J$ of the boundary of $B_{tR}$. In fact, the holes are far from this boundary, and the re-entries of the local walk at scale $R$ occur only at the boundary of its ball, which is far as well.
+
+\smallskip
+\noindent\textbf{Step 3: a drift for the logarithm of the distance.}
+Fix $z$, and set $\rho_x=(D^2r^2+|x-z|^2)^{1/2}$ and $f(x)=\log\rho_x$. We divide each excursion into blocks. The first block starts at the starting point $x$ of the excursion. Set $m=\lfloor a_0\rho_x^2\rfloor$, where $a_0$ is small and $a_0D^2\ge2$. The block runs for $m$ steps, or until the displacement reaches $\rho_x/4$, or $U_5$ is hit, or the excursion ends. As $\rho_x\le 5R$ for large $R$, the value of $m$ is in the range in which the comparison is assumed. If the block ends in $U_L$, we wait until the walk is outside $U_L$, or until the excursion ends, before starting the next block. During this waiting time the displacement is at most $C(J_*+1)(Lr+J)$, as we see by following the connected component of the balls which overlap or are at distance at most one step, and no term is added to the sum in the statement. Each block, including its first step and excluding its last one, adds at most $16m/(9\rho_x^2)$ to the sum, since $x\mapsto\rho_x$ is Lipschitz.
+
+If the excursion continues, let $x'$ be the starting point of the next block and set $Z=f(x')-f(x)$. Otherwise set $Z=2$. For large $D$ one has $|Z|\le2$, by the bound on the displacement and by the bound $1/(Dr)$ on the gradient of $f$. We claim that, at the beginning of each block, the conditional mean of $Z$ is at least $c a_0$. To verify this, consider the Brownian motion $B^Q$ of the comparison at time $m$, with no restriction, and set
+$$
+ P=\nabla f(x)\cdot B^Q_m+\tfrac12 (B^Q_m)^\top\nabla^2 f(x) B^Q_m.
+$$
+Then $\E[P^2]\le Ca_0$ and
+$$
+\begin{aligned}
+ \E[P]&=\frac{m}{2}\left(\frac{\tr Q}{\rho_x^2}-
+ \frac{2(x-z)^\top Q(x-z)}{\rho_x^4}\right)\\
+ &\ge .7m/\rho_x^2 \qquad\mbox{\color{blue}(as $d\ge4$ and $.9\Id\le Q\le1.1\Id$)}.
+\end{aligned}
+$$
+Let $q_{\rm hit}$ be the right-hand side of~\eqref{hole} when there are holes, and set $q_{\rm hit}=0$ when there are none. Except on an event of probability at most $\zeta=m^{-6}+Ce^{-c/a_0}+q_{\rm hit}$, the comparison holds, the maximum of the Brownian motion is at most $\rho_x/8$, and no hole is hit during the block before the excursion ends. On this event, either the excursion ends or the block lasts $m$ steps. A Taylor expansion, which takes into account also the waiting time, gives
+$$
+ Z\ge P-C|B^Q_m|^3/\rho_x^3-Cm^{.492}/\rho_x-C(J_*+1)(L+J)/D .
+$$
+For the last block of an excursion, $Z=2$ satisfies this bound as well, by the condition on the maximum of the Brownian motion. On the complement of the event we use $Z\ge-2$ and the Cauchy--Schwarz inequality for $P$. Hence the loss in the conditional mean of $Z$, with respect to $\E[P]$, is at most
+$$
+ C\big(a_0^{3/2}+\sqrt{a_0\zeta}+\zeta+(J_*+1)(L+J)/D+
+ (Dr)^{-.016}+(Dr)^{-2}\big).
+$$
+We choose $a_0$ small, then $L$ large, then $D$ large and finally $R$ large. When there are no holes, the probability of hitting a hole is zero and it is enough to take $r$ equal to a large fixed integer. Notice that these choices depend only on the numerical bounds of the comparison and on the fixed geometry.
+
+\smallskip
+\noindent\textbf{Step 4: conclusion.}
+For any initial sequence of blocks, the sum of the increments $Z$ is at most $\log(5R/(Dr))+C_\xi(1+\text{number of excursions})$, where $C_\xi=\log(15/\xi)+2$. This follows by summing the increments within each excursion, since the distance from $z$ at the later entries is at least $\xi R/3$. As $Z$ is bounded and has positive conditional mean, one has $\E[e^{-\lambda Z}\mid\text{past}]\le e^{-c'}$ for some fixed $\lambda,c'>0$. We extend the sequence of blocks by setting the increments equal to two after the last block. The value of each increment is known at the beginning of the next block or at time $T$. Hence, jointly with the event that there are at most $C_1\log R$ excursions, the probability that there are at least $n$ blocks is at most $\exp(C_2\log R-c'n)$. We choose $n=\lceil C_3\log R\rceil$ so that this is below $R^{-A-d-3}$. We sum over the $O(R^d)$ points $z$ of the lattice and we take into account the last step. For a point $z$ which is not in the lattice, we first move it inwards by a fixed distance and then replace it by a lattice point at bounded distance in the ball $B_{(t-\xi/2)R}$. Taking $z=0$ gives the bound on the number of steps. Both assertions follow after enlarging $C_{\log}$.
+\end{proof}
+
+\paragraph{\bf The estimate $\mathsf D(R)$ at the initial scales.}
+For $a=1$ every walk coincides with its restarts, hence Lemma~\ref{bm} holds with no assumption. Suppose that $0\le1-a\le cR^{-16}$. Then, even with an arbitrary set of reinforced edges, the probability that the walk differs from the simple random walk with the same proposals, within $m\le4R^2$ steps and before the exit from the ball, is at most $m(1-a)\le m^{-6}/2$ for small $c$. Hence we can apply Lemma~\ref{log} with no holes, $t=1.2$, $\xi=.05$ and $r$ a sufficiently large fixed integer. As $Dr$ is fixed, the sum bounded in Lemma~\ref{log} is larger than the potential $V$, up to a fixed factor. For large $R$, every window which starts in $B_R$ stays in $B_{1.03R}$, and the balls of radius $\rho R$ around its positions lie inside $B_{1.2R}$. Hence $\mathsf D(R)$ holds, with no exceptional balls in {\rm (D2)}, except on an event of probability at most $R^{-P_*-2}$, provided that $K$ exceeds a constant which depends on $C_0$ and on the graph. Notice that this argument fixes the initial scale $R_0$, which does not depend on the final choice of $K$.
+
+\subsection{Escape probabilities and trials}
+Let $Q$ be a covariance matrix whose eigenvalues lie in $[.9,1.1]$, as in Lemma~\ref{bm}. For a set $F$ we denote by $F^\varepsilon=\{y:\dist(y,F)\le\varepsilon\}$ its Euclidean neighbourhood of radius $\varepsilon$. The estimates on Brownian motion in this subsection are uniform in $Q$.
+
+\begin{mdframed}[style=result]
+\begin{lem}\label{flux}
+Suppose that $F\subset\Lambda\cap B_{2R}$ contains $k$ points in $B_{1.4R}$ which are mutually at distance at least $l$. In each of the two cases below there exist points $\bar z_i\in\partial F^{16l}\cap B_{1.7R}$, points $u_i\in F$ nearest to them, which are mutually at distance at least $100l$, and weights $\bar w_i\in[0,1]$ with sum at least $c\sqrt k$, where $c>0$ depends only on the graph, and in particular not on $k$, $m$ or $D_1$, such that the following holds. Starting anywhere in $B(\bar z_i,3l)$, the Brownian motion with covariance $Q$ satisfies the event described below with probability at least $\bar w_i$.
+\begin{enumerate}
+\item Suppose that $F\cap B_{1.3R}$ is covered by $m$ balls of radius $10l$ and that $R/l\ge C\sqrt{m+1}$. The path stays in $B_{1.85R}\setminus F^{8l}$ up to a deterministic time $t_i\le3R^2$, and it spends the last $R^2/25$ units of time in $B_{.8R}$.
+\item Suppose that $F\subset B_{1.5R}$ is covered by $m$ such balls, and fix any $D_1\ge1$. For $R/l$ sufficiently large in terms of $m,D_1$, the path stays in $B(\bar z_i,M_1l)\setminus F^{8l}$ up to time $T_1 l^2$, and it ends at distance at least $2D_1l$ from $F$. Here $T_1,M_1$ depend only on $m,D_1$ and the graph, and $T_1$ is an integer.
+\end{enumerate}
+\end{lem}
+\end{mdframed}
+\begin{proof}
+Let $E$ be the union of the balls of radius $l/3$ centred at the $k$ points of the statement; these balls are disjoint. Set $A=F^{16l}$. The Green function of Brownian motion, i.e.~the integral over time of its transition density, is bounded by $C|x-y|^{2-d}$ (see~\cite[Section~3.3]{MP10}). Splitting the integral over $E$ at radius $|E|^{1/d}$, where $|E|$ is the Lebesgue measure of $E$, we obtain
+$$
+ \sup_x\E^x\!\left[\int_0^\infty\ind_E(B_t^Q)\,\dd t\right]\le C|E|^{2/d}\le Ck^{2/d}l^2 ,
+$$
+where $\E^x$ refers to the Brownian motion started at $x$. In what follows we start the Brownian motion from a point distributed according to the Lebesgue measure, and we call mass of a set of paths its measure under the resulting measure, which is not a probability. We first show that the mass of the paths which reach $A$ by time $L^2$, with the restrictions described below, is at least $c k^{1-2/d}l^{d-2}L^2$.
+
+\smallskip
+\noindent\textbf{Case 1.}
+Set $L=R$. We start in $B_{.4R}$ and we require that during the first $R^2/10$ units of time the path stays in $B_{.7R}$ and does not hit $A$. The mass of the paths which stay in $B_{.7R}$ is at least $cR^d$. The mass of those which hit $A$ while staying in $B_{.7R}$ is at most $Cm l^2 R^{d-2}$. This follows by integrating the bound $\min(1,Cl^2/|x-y|^2)$ on the hitting probability of each of the covering balls, enlarged to radius $26l$. Hence a mass at least $c'R^d$ remains. From the position at time $R^2/10$, the expected time spent in $E$ during the next $R^2/2$ units of time, by the Brownian motion killed when it leaves $B_{1.6R}$, is at least $c |E|R^{2-d}$. To see this, integrate over the times in $[R^2/4,R^2/2]$, using the Gaussian lower bound on the transition density and the fact that, with probability bounded from below, a Brownian bridge stays within distance $.1R$ of the segment which joins its endpoints. Applying the strong Markov property at the first hitting time of $A$, combined with the uniform upper bound on the time spent in $E$, we obtain the mass claimed above, for paths which stay in $B_{1.6R}$ until they hit $A$.
+
+\smallskip
+\noindent\textbf{Case 2.}
+We start at distance at least $Hl$ from $F$, where $H>20+2D_1$ is so large that the probability of ever returning to $F^{8l}$ from this distance is at most $1/8$; this is possible by the bound $Cm/(H-10)^2$ which follows from the covering. Set $L=a_1l$, where $a_1$ is a sufficiently large integer. We consider the time spent in $E$ during $[L^2/2,L^2]$ by the Brownian motion killed when its displacement from the starting point reaches $J_1L$. If the starting point is distributed according to the whole Lebesgue measure, the position at each fixed time has density one. Removing the starting points which are not allowed decreases this density by at most $Cm(H+10)^dl^d/L^d\le1/4$. The killing decreases it by at most a further $1/4$, for a large fixed $J_1$. In fact, under the Lebesgue measure, the path reversed at a deterministic time is again a Brownian motion, and if the path has displacement $J_1L$ then the reversed path has displacement at least $J_1L/2$. Hence the mass of the time spent in $E$ is at least $c|E|L^2$. The same argument as in Case~1, based on the strong Markov property, gives the claimed mass for the paths which hit $A$ before being killed.
+
+\smallskip
+\noindent\textbf{Time reversal.}
+In both cases, let $n$ be the smallest integer such that $nl^2$ is at least the first hitting time of $A$, and require in addition that from the hitting time until time $nl^2$ the path stays within distance $l$ of the hitting point. By the strong Markov property, this keeps a fixed fraction of the mass. Choose a maximal set of points of $\partial A\cap B_{1.6R}$ which are mutually at distance at least $l$. By maximality, every possible hitting point is within distance $l$ of this set, which we call an $l$-net. Hence at time $nl^2$ the path is within distance $2l$ of some point $z$ of the net. For each $n$ separately, we reverse the path at the deterministic time $nl^2$; by the symmetry of the Gaussian densities, the reversed path is again a Brownian motion. The reversed path avoids $F^{14l}$. In Case~1 it stays in $B_{1.7R}$ and it spends its last $R^2/10$ units of time in $B_{.7R}$. In Case~2 it stays within distance $(2J_1+3)L$ of $z$ and it ends at distance at least $Hl$ from $F$. Let $g_{z,n}(y)$ be the probability that the Brownian motion started at $y$ satisfies these requirements. Then
+$$
+ c k^{1-2/d} l^{d-2}L^2
+ \le\sum_z\sum_{n=1}^{\lceil L^2/l^2\rceil}\int_{B(z,2l)}g_{z,n}(y)\,\dd y .
+$$
+Consequently, the numbers $a_z=l^{-d}\max_n\int_{B(z,2l)}g_{z,n}(y)\,\dd y$ have sum at least $c k^{1-2/d}$. Next, we start from an arbitrary point of $B(z,3l)$ and we run the Brownian motion for $l^2$ units of time, killing it when it leaves $B(z,6l)$. The density of its position at time $l^2$ is at least $cl^{-d}$ on $B(z,2l)$, by a Gaussian bound for the Brownian bridge. Combining this piece with the reversed path, we obtain the required event with probability at least $ca_z$, at the deterministic time for which the maximum in the definition of $a_z$ is attained. In Case~2 we extend the path up to time $4L^2$, so that the remaining time is between $L^2$ and $4L^2$. During the remaining time, the path returns to $F^{8l}$ with probability at most $1/8$, it ends in $F^{2D_1l}$ with probability at most $Cm(2D_1+10)^dl^d/L^d\le1/4$, and its additional displacement exceeds $J_1L$ with probability at most $1/4$, after increasing $J_1$. Hence we can take $T_1=4a_1^2$ and $M_1=(3J_1+4)a_1$.
+
+\smallskip
+\noindent\textbf{Choice of the points.}
+We give to each point $z$ of the net a weight equal to a small fixed multiple of $a_z$, and we assign to it a nearest point of $F$, which we call its centre. We select the points one at a time: we keep the point with the largest weight among those which are left, and we delete all the points whose centres are within distance $100l$ of its centre. Each time, at most a fixed number of points are deleted, because the points of the net are mutually at distance at least $l$ and each of them is at distance $16l$ from its centre. Hence the sum of the weights of the points which are kept is at least $c k^{1-2/d}\ge c\sqrt k$.
+\end{proof}
+
+
+Fix a deterministic list of triples $(u_i,z_i,w_i)$, where the points $u_i$ are mutually at distance at least $100l$, $|z_i-u_i|=16l$ and $0\le w_i\le1$. Set $U=\bigcup B(u_i,l)$. We interrupt the walk at a stopping time $\tau$ which is at most the time horizon and the visit limit at scale $R$. Set $L_l=\lfloor M_l/2\rfloor$, $b=l^{.999}$, $e_i=(z_i-u_i)/(16l)$, $z'_i=u_i+(63l/4)e_i$, $L'=63l/4$ and $\Delta=l^{.992}$. Notice that the sphere of radius $L'$ centred at $z'_i$ passes through $u_i$ and is tangent there to the sphere of radius $16l$ centred at $z_i$; we refer to the ball of radius $L'$ centred at $z_i'$ as the tangent ball. We say that a visit $x=Y_n\in B(u_i,l)$ is \emph{eligible} if it is among the first $L_l$ visits to this ball and it occurs before $\tau$. A \emph{trial} starts at an eligible visit and consists of three stages. For each stage we assume a conditional estimate, as follows.
+\begin{enumerate}[label={\rm (T\arabic*)}, leftmargin=*, itemsep=2pt, topsep=2pt]
+\item \emph{Entrance.} We search for a restart time for at most $h_l$ steps (in the application, this is the first step which is good at scale $l$). From that time the walk makes $\lceil b^2\rceil$ steps. The entrance is stopped at the interruption, if the search fails, or at the exit from $B(x,2b)$. We say that the entrance is completed if the walk makes all these steps and ends within distance $b/8$ of $x+be_i$. We assume that the probability $p$ that the walk is interrupted during the entrance, or that the entrance is completed, is at least $l^{-.0001}$.
+\item \emph{Motion in the tangent ball.} Suppose that the entrance is completed at a time $a'<\tau$, and set $V_j=u_i+Y_{a'+j}-x$. We assume that, during $\lceil A_0 l^2\rceil$ steps, or until the interruption or the exit of $V$ from the open ball of radius $L'$ centred at $z'_i$, the process $V$ can be coupled with a Brownian motion with covariance $Q$ so that their distance is at most $l^{.986}$, except on an event of probability at most $l^{-10}$. We say that an \emph{inner hit} occurs at the first step $j$ at which $|V_j-z'_i|\le l/2$, provided that this happens within these $\lceil A_0l^2\rceil$ steps, before the interruption, and before the first step at which $|V_j-z'_i|\ge L'-2\Delta$.
+\item \emph{Escape.} At an inner hit, we assume that with probability at least $w_i$ either the walk is interrupted or it makes at least $c_0R^2$ visits to $B_R$, before its first return to $U$ and within $4R^2$ further steps. Here $c_0=.01$, and if the interruption occurs at the same time as another outcome, we count it as an interruption.
+\end{enumerate}
+\begin{mdframed}[style=result]
+\begin{lem}\label{trial}
+Under these assumptions, for a sufficiently large fixed $A_0$ there is $\lambda>0$, which does not depend on the list and on the scales, such that
+$$
+ \PP(\text{each ball }B(u_i,l)\text{ of the list has }L_l\text{ visits up to }\tau)
+ \le\exp\left(1+\frac{2M_R}{c_0R^2}
+          -\frac{\lambda}{l^2}\left(L_l\sum_i w_i-1\right)\right).
+$$
+\end{lem}
+\end{mdframed}
+\begin{proof}
+Consider a trial whose entrance has been completed. Let $J'$ be the first integer $j$ at which either $|V_j-z'_i|\le l/2$ or $|V_j-z'_i|\ge L'-2\Delta$. We also stop at the time limit $\lceil A_0l^2\rceil$ and at the interruption. Hence an inner hit, as defined in {\rm (T2)}, occurs when the first alternative holds at time $J'$, before the time limit and the interruption. At the beginning, the distance $d_0=|V_0-z_i'|$ satisfies $7b/8\le L'-d_0\le9b/8$. For the Brownian motion of {\rm (T2)}, we also require that its oscillation over each unit time interval is at most $\Delta/4$, which fails with probability at most $Cl^2 e^{-c\Delta^2}$. Hence, except on an event of probability at most $2l^{-10}$, up to $J'$ the distance between $V_j$ and the position of the Brownian motion at any time in $[j-1,j]$ is at most $\Delta/2$.
+
+The exit time of the Brownian motion from the ball of radius $L'-\Delta$ centred at $z_i'$ has expectation $((L'-\Delta)^2-d_0^2)/\tr Q\le Clb$. This follows by optional stopping, applied to the squared distance from $z_i'$ minus $\tr Q$ times the time. On the event on which the comparison holds, $J'$ is at most this exit time, rounded up. For a lower bound on the probability of an inner hit, choose a fixed $\nu>0$ such that $(\nu+2)\lambda_{\min}(Q)\ge\tr Q$ uniformly in $Q$. Differentiating, one sees that the function $|y|^{-\nu}$ is subharmonic, with respect to the generator of the Brownian motion with covariance $Q$, away from zero. Hence the probability that the Brownian motion comes within distance $l/4$ of $z_i'$ before reaching distance $L'-4\Delta$ is at least
+$$
+ \frac{d_0^{-\nu}-(L'-4\Delta)^{-\nu}}
+ {(l/4)^{-\nu}-(L'-4\Delta)^{-\nu}}\ge c b/l .
+$$
+The probability that this does not happen within the time limit is at most $Cb/(A_0 l)$, by the bound on the expectation, and we choose $A_0$ large. On the event on which the comparison holds, the walk is not stopped at the outer radius before the Brownian motion comes within distance $l/4$ of $z_i'$, and at that time, rounded up, an inner hit occurs unless the walk has been interrupted. Therefore $\E[J']\le Clb$, and the conditional probability, given that the entrance is completed, that an inner hit occurs or that the walk is interrupted is at least $cb/l$.
+
+Let $D'$ be the total duration of the first two stages of the trial, where the second stage is omitted if the entrance is not completed or the walk is interrupted. Then
+$$
+\begin{aligned}
+ D'&\le(A_0+2)l^2,\\
+ \E[D'\mid\F_n]&\le h_l+\lceil b^2\rceil+Cplb\le C'plb \qquad\mbox{\color{blue}(as $plb\ge l^{1.9989}$)}.
+\end{aligned}
+$$
+If an inner hit occurs before the interruption, the position of the walk is within distance $l+3l/4$ of $z_i$, and outside $U$. We then continue until the interruption, the first return to $U$, the time limit of $4R^2$ steps, or until $c_0R^2/2$ visits to $B_R$ have been made, where the visits are counted on the time interval of this third stage without its last step. We use half of the threshold $c_0R^2$ of {\rm (T3)} in order to allow for the loss of the last step. Let $I'$ be the indicator of the event that the walk is interrupted during the trial or that these $c_0R^2/2$ visits are made. Conditioning at the end of each stage, we obtain
+$$
+                    \PP(I'=1\mid\F_n)\ge cp(b/l)w_i.
+$$
+Set $y=\lambda w_iD'/l^2$, with $0<\lambda\le1$. Using $e^{y-I'}\le 1+C_{A_0}y-(1-e^{-1})I'$, we obtain $\E[e^{y-I'}\mid\F_n]\le1$ for a small fixed $\lambda$.
+
+We now define the sequence of the trials. The first trial starts at the first eligible visit. After each trial, the next one starts at the first eligible visit from the last step of the trial onwards, this step included. The first two stages of a trial, without their last step, take place within distance $32l$ of $x$, hence during them the walk does not visit any other ball of the list. During the third stage, without its last step, the walk does not visit $U$. It follows that every eligible visit before $\tau$ occurs during the first two stages of a trial which started in the same ball. The number of trials is at most $L_l$ times the number of triples in the list. On the event in the statement one has $\sum w_i D'\ge L_l\sum_i w_i-1$, where the sum on the left-hand side is over all the trials; here we used that the last step belongs to at most one ball. Moreover $\sum I'\le 1+2M_R/(c_0R^2)$, because the third stages of different trials are disjoint, $B_R$ is visited at most $M_R$ times, and there is at most one interruption. We multiply the conditional bounds $\E[e^{y-I'}\mid\F_n]\le1$ over the successive trials, where the factors are set equal to one after the last trial. Markov's inequality gives the claim.
+\end{proof}
+
+\subsection{Bad centres at two smaller scales}\label{sec:monitor}
+In this subsection and in the next three we prove $\mathsf D(R)$ at stage $N=100R^2$. By the remark which follows the definition of $\mathsf D(b)$, it is enough to consider a local walk in the ball of radius $4R$ centred at zero, observed up to a finite time horizon. We study it at two smaller scales, the coarse scale $s=\lfloor R/C_*\rfloor$ and the fine scale $r=\lceil R^\eta\rceil$. Let $l$ be either of these scales. Every cell $v\in B_{2R}$ is a centre at scale $l$, and we observe the local walk in $B(v,4l)$ as explained in Subsection~\ref{sec:setup}; we say that these centres are \emph{observed}. We say that a centre $v$ has \emph{failed} when $\mathsf D(l)$ fails for this local walk, and that it is \emph{saturated} when $B(v,l)$ has received $L_l$ visits. A centre becomes \emph{bad} as soon as it fails or it is saturated. Once a centre is bad, it remains bad. For a saturated centre, the properties {\rm (D1)} and {\rm (D2)} are still tested until the visit limit at scale $l$, hence a saturated centre can also fail.
+
+\paragraph{\bf Few separated centres fail.}
+Set $F_0=\lceil 4/\eta\rceil$. We claim that, at each of the two scales, except on an event of probability at most $R^{-P_*-5}$ there are fewer than $F_0$ failed centres which are mutually at distance at least $30l$. For the proof, fix a centre and consider its local walk. We call \emph{state} of this local walk the ordered sequence of its positions so far, together with its reinforced edges and, after an exit, the information that the next entry edge has not been chosen yet. The state determines whether the centre has failed; in particular, it determines whether the starting points of the windows which violate the requirement of {\rm (D2)} can still be covered by $k_1$ exceptional balls. For a given state, let $v_n$ be the supremum, over all the re-entry rules, of the probability that a failure is observed within at most $n$ further steps of the local walk. We set $v_n=1$ if the centre has already failed, and $v_n=0$ if the visit limit has been reached with no failure. The choice of the initial position and the choices of the entry edges are not counted as steps. The sequence $v_n$ is nondecreasing; denote by $v$ its limit. For the initial state, $\mathsf D(l)$ gives $v\le l^{-P_*}$. As $v$ is a supremum over the re-entry rules, it can only decrease when the initial position or an entry edge is chosen. On the other hand, when the local walk takes a step from a vertex of the ball, $v$ is equal to the conditional mean of its value after the step, where after an exit the state records that the entry edge is still to be chosen. In fact, in the recursion for $v_n$ the re-entry rule can be chosen separately for each possible outcome of the step, and we then let $n$ tend to infinity. Finally, allowing the re-entry rule to use additional randomness from the past does not increase the supremum.
+
+Consider now $F_0$ centres which are mutually at distance at least $30l$. The corresponding balls of radius $4l$ are disjoint, and there is no edge between two of them. Given the whole past of the local walk at scale $R$, at each step the walk moves from a vertex of at most one of these balls, and the proposal that it uses is independent of the past. For each of the other balls, the state either does not change or changes because an entry edge is chosen. Consider the product of the values of $v$ at the $F_0$ states. We condition first on the outcome of the step. Each factor which corresponds to another ball either stays the same or is evaluated after the choice of an entry edge, which can only decrease it. Taking the conditional expectation of the factor of the ball in which the step is taken, we see that the product is a nonnegative supermartingale. It is equal to one when all the $F_0$ centres have failed. By the optional stopping theorem, applied at the first time at which all of them have failed or at the finite time horizon, the probability that all of them fail is at most the initial value of the product, which is at most $l^{-P_* F_0}$. We sum over the at most $(CR^d)^{F_0}$ choices of the centres at each scale, and we use $\eta P_*>2d$ and $(\eta P_*-d)F_0>P_*+6$.
+
+
+At the coarse scale, we observe the bad centres until the first time at which there are $k_0$ bad centres in $B_{1.4R}$ which are mutually at distance at least $s$, or until the visit limit at scale $R$ or the time horizon. If $k_0$ such centres appear, possibly exactly at the visit limit or at the time horizon, we say that \emph{the bad centres accumulate at the coarse scale}, and we call the time at which this happens the coarse accumulation time. At the coarse accumulation time, the bad centres in $B_{1.4R}$ are covered by at most $k_0+1$ balls of radius $10s$. In fact, the centres which were already bad are covered by the balls centred at a maximal subset of them whose points are mutually at distance at least $s$, and all the centres which become bad at that time are within distance $s+Jh_s\le 2s$ of the current position of the walk. For the latter, notice that a centre $v$ becomes bad either because $B(v,s)$ is visited at that time, or because a window which starts in $B(v,s)$ and violates {\rm (D1)} or the requirement of {\rm (D2)} is completed at that time; in the case of {\rm (D2)}, this is the window after which the cover by exceptional balls is no longer possible. We keep all the bad centres in $B_{2R}$, as they are needed in the application of Lemma~\ref{flux}.
+
+Suppose that the bad centres do not accumulate at the coarse scale. Then there are constants $\delta>0$ and $0<\xi<\delta/20$, and a number $1.18\le t\le1.35$ which belongs to a fixed finite set, such that the following two properties hold.
+\begin{enumerate}[label={\rm (A\arabic*)}, leftmargin=*, itemsep=0pt, topsep=2pt]
+\item In the annulus $\mathcal A=\{y:||y|-tR|\le4\delta R\}$, property {\rm (D1)} at scale $s$ holds for all the windows of length $h_s$ which start there and are completed before the last step. Moreover, the number of visits to $\mathcal A$ is at most $C_{\mathcal A}R^2\log R$, where $C_{\mathcal A}$ depends only on $C_*$, $C_0$ and the graph.
+\item In the annulus $\mathcal A'=\{y:||y|-tR|\le5\xi R\}$, the requirement of {\rm (D2)} at scale $s$ holds as well, for the windows of length $h_{r_s}$ which start there.
+\end{enumerate}
+To prove this, fix a set of $O(C_*^d)$ cells in $B_{1.37R}$ such that every point of $B_{1.37R}$ is within distance $s/2$ of one of them. The balls of radius $s$ centred at these cells, which we call the balls of the net, cover $B_{1.37R}$. From the interval $[1.19,1.34]$ of the possible values of $t$ we remove the intervals of radius $4s/R$ centred at the values $|v|/R$, where $v$ ranges over a maximal set of bad centres at the coarse scale in $B_{1.4R}$ which are mutually at distance at least $s$. The total length removed is at most $8k_0/C_*$. We choose $C_*$ sufficiently large, after $k_0$, so that one of the remaining intervals contains an interval of half-length $8\delta$, for some fixed $\delta$. Every ball of the net which intersects the corresponding annulus is centred at a centre which is not bad. Hence {\rm (D1)} and the bound $L_s$ on the number of visits hold for it, and summing over the balls of the net gives the bound on the number of visits to the annulus. Next, from the middle half of this interval we remove the radial projections, divided by $R$, of the exceptional balls of {\rm (D2)} at scale $s$ of these centres of the net. There are at most $O(C_*^d k_1)$ of them, and each projection has length at most $2r_s^d/R=o(1)$. Hence one of the remaining intervals has length at least $12\xi$, for a sufficiently small fixed $\xi$ which is chosen after $k_1$. We take $t$ in the fixed finite set within $\xi/4$ of its midpoint. For each candidate $t$, we interrupt the walk as soon as a violation of {\rm (A1)} or {\rm (A2)} is observed; a window which violates one of them interrupts the walk at its last step. All these properties refer to steps which are good with respect to the range of the local walk at scale $R$. For these windows this is the same as being good with respect to the range of the local walk at scale $s$.
+
+We next analyse the accumulation at the fine scale.
+For each candidate $t$, at the fine scale we observe only the centres in $B_{\rm obs}=B_{(t-2\xi)R}$. We observe them until the first time at which there are $k_1$ bad centres in $B_{\rm obs}$ which are mutually at distance at least $r$, or until a violation of {\rm (A1)} or {\rm (A2)}, the visit limit at scale $R$ or the time horizon. If $k_1$ such centres appear, we say that \emph{the bad centres accumulate at the fine scale}. At the fine accumulation time, all the bad centres in $B_{\rm obs}$ are covered by $k_1+1$ balls of radius $10r$, by the same argument as at the coarse scale. We use the accumulation at the fine scale only when {\rm (A1)} and {\rm (A2)} hold up to that time.
+
+\paragraph{\bf The number of visited cells in a small ball.}
+Let $E$ be a set of cells with the following property. For every step at which the walk is in $E$, there is a window of length at most $h=o(l)$ which starts at that step and which, whenever it is completed before the interruption, contains a step at which the part of the past range within some distance at least $\rho l$ of the walk has potential at most $K\log R$. Suppose also that during these windows the walk follows the usual rule. Then, at every step before the interruption, any ball of radius $\rho l/8$ contains at most $CK l^2\log R+h+1$ distinct cells of $E$ visited in the past. To prove this, consider the last visit to the intersection of $E$ with the ball which occurred at least $h$ steps earlier, if there is one. The step with small potential in the window of this visit is within distance $Jh$ of it. Each cell of the intersection which was visited before contributes at least $c/l^2$ to the potential at that step. All the later visits occur during the last $h$ steps. The same proof works for a set $E$ which is specified at a later stopping time, provided that the property above holds for its earlier visits. As a consequence, if a region of diameter $O(l)$ has this property, then at the good steps of its windows the potential of the past range restricted to the region is $O(\log R)$. To see this, we cover the region by balls of radius $\rho l/8$, and we divide the number of the cells at distance larger than $\rho l$ by $(\rho l)^2$.
+
+\subsection{Comparisons up to the first violation}
+Let $l$ be either of the two scales. Fix a deterministic finite set $\mathcal H$ of observed centres and set $U_b=\bigcup_{h\in\mathcal H} B(h,bl)$. We interrupt the walk as soon as an observed centre outside $U_{1/10}$ becomes bad, and in any case at the last step of the observation at the corresponding scale, i.e.~at the accumulation time, at a violation of {\rm (A1)} or {\rm (A2)}, at the visit limit at scale $R$ or at the time horizon. Let $J_*$ be a bound on the cardinality of $\mathcal H$ such that, at an accumulation time or at the end of the observation without accumulation, a maximal set of bad centres which are mutually at distance at least $l/10$ has at most $J_*$ elements. We can take $C(1+C_*)^d$ at the coarse scale and $C(k_1+1)$ at the fine scale. The set $\mathcal H$ can be empty. Notice that the number of choices of $\mathcal H$ is at most polynomial in $R$.
+
+Consider first the coarse scale. Before the interruption, every cell in $B_{1.9R}\setminus U_5$ is a centre which is not bad. Hence {\rm (D1)} at scale $s$ holds for all the completed windows of length $h_s$ which start there. By the paragraph on the number of visited cells in the previous subsection, and as $R/s$ is bounded, the whole past range restricted to this region has $O(s^2\log R)$ distinct cells. Hence Lemma~\ref{retry}, in the conditional form given at the end of Subsection~\ref{sec:coupled-restarts}, gives the comparison with Brownian motion up to the interruption for $s^2\le m\le4R^2$. In all these applications, the windows that we use end before the visit limit at scale $s$ of the corresponding centre, because the centre is not saturated up to their last step.
+
+Next, consider  the fine scale, and set
+$$
+ E_n=B_{(t+\xi)R}\setminus U_5,\qquad E_w=B_{(t+\delta)R}\setminus U_5 .
+$$
+By the definition of the interruption, the following holds up to the interruption. For the windows which start in $B_{\rm obs}\setminus U_5$, property {\rm (D1)} at scale $r$ holds, with windows of length $h_r$. For the windows which start in $E_n\setminus B_{\rm obs}$, the requirement of {\rm (D2)} at scale $s$ holds, with windows of length $h_{r_s}\le h_r$. For the windows which start in $E_w\setminus B_{\rm obs}$, property {\rm (D1)} at scale $s$ holds, with windows of length $h_s$.
+
+We fix the constants of Lemma~\ref{log} for the bound $J_*$ on the number of centres, and for an exponent $A$ so large that, summing over the choices of $\mathcal H$ and of the annulus, the total probability of the exceptional events is at most $R^{-P_*-5}$. Denote by $T_0$ the interruption defined above, and by $\nu$ the first time at which one of the two bounds of Lemma~\ref{log}, on the sum or on the number of steps, is violated, where the bounds are evaluated on the path up to the current step. Set $T=\nu\wedge T_0$. The supremum over the points $z$ of the closed ball is measurable, since the sum is continuous in $z$ and the ball is compact.
+
+To bound the probability that $\nu\le T_0$, we compare the walk with Brownian motion up to time $T$. Notice that the step which leads to the position at time $T$ uses only information which is available at time $T-1$. At each step strictly before $T$, the number of distinct cells of $E_w\cap U_L$ visited in the past is $O(r^2\log R)$, by the previous subsection. In fact $U_L\subset B_{(t-\xi)R}$, the windows available there have length at most $h_r$, and the holes are covered by finitely many balls of radius $r$. The number of distinct cells visited in the rest of $E_w$ is $O(R^2\log R)$, by the bound on the number of steps of Lemma~\ref{log} and by {\rm (A1)}. Consider now a step, with position $y$, which is good at scale $r$ and belongs to a window of length $h_r$ which starts in $B_{\rm obs}\setminus U_5$. The part of the past range within distance $\rho r$ of $y$ has potential at most $K\log r$. For the other cells of $E_w$ visited in the past we use the following three bounds.
+\begin{enumerate}
+\item In $U_L$, we divide the bound on the number of cells by $(\rho r)^2$.
+\item In $B_{tR}\setminus U_L$, we use the bound on the sum of Lemma~\ref{log} at $z=y$, with the factor $1+D^2/\rho^2$. The point $z=y$ is allowed in the supremum, since $Jh_r=o(\xi R)$.
+\item Outside $B_{tR}$ the distance from $y$ is at least $\xi R$, hence the bound on the number of visits to the annulus is enough.
+\end{enumerate}
+At the good steps of a window at scale $s$, for {\rm (D1)} or for {\rm (D2)}, we use the bound on the number of cells at scale $s$ of the previous subsection, and the total number of cells divided by $(\rho s)^2$. Hence all the potentials of the past range restricted to the region, which are needed in Lemma~\ref{retry}, are $O(\log R)$. Notice that $m\ge r^2$ implies $\log R\le(2\eta)^{-1}\log m$.
+
+Therefore, at every stopping time before $T$ we obtain the comparison with Brownian motion in the region $E_n$ for $r^2\le m\le4R^2$, which we call the narrow comparison, and in the region $E_w$ for $R^{1.5}\le m\le4R^2$, which we call the wide comparison. In fact, $h_r=O(m^{.02})$ in the first case and $h_s=O(m^{.027})$ in the second, and each search of Lemma~\ref{retry} which is completed strictly before the stopping time contains the required fraction of good steps. We can now apply Lemma~\ref{log}, which bounds the two quantities up to and including time $T$. On $\{\nu\le T_0\}$, one of its two conclusions fails at time $T$. Hence, by the union bound, except on an event of probability at most $R^{-P_*-5}$ both bounds hold up to $T_0$, simultaneously for all the choices of the deterministic data. If the walk is interrupted earlier, the comparisons hold up to the earlier interruption.
+
+\subsection{The assumptions of Lemma~\ref{trial}: entrance and escape}\label{sec:entrance-proof}
+In addition to $\mathcal H$, we now fix a deterministic list of observed centres $u_i\in U_{1/10}$, which are mutually at distance at least $100l$, and points $z_i$ on the spheres of radius $16l$ centred at them. At the coarse scale we require $u_i\in B_{1.8R}$. We interrupt the walk also when one of the centres $u_i$ fails, even if it is already saturated, and when an observed centre in one of the balls $B(z_i,16l-l^{-2})$ becomes bad. Denote by $\mathfrak d$ a choice of all these deterministic data, and by $\tau_{\mathfrak d}$ the minimum of these interruption times and of $T=\nu\wedge T_0$ of the previous subsection; at the coarse scale we use $T_0$. From now on, each comparison which is used in a trial is used only up to time $\tau_{\mathfrak d}$. We verify the assumptions {\rm (T1)}, {\rm (T2)} and {\rm (T3)} of Lemma~\ref{trial}.
+
+\paragraph{\bf The entrance: assumption (T1).}
+Consider an eligible visit at $x$. As $L_l=\lfloor M_l/2\rfloor$, the visit limit $M_l$ cannot be reached during the next $h_l$ steps. Unless the trial is interrupted, let $w$ be the first step of this window which is good at scale $l$. Set $z=Y_w$ and $b=l^{.999}$. One has $|z-x|\le Jh_l$ and $2b+Jh_l<\rho l$. Hence, as $w$ is good at scale $l$, the past range in $B(x,2b)$ has potential at most $K\log l$ at $z$. A fresh walk started at $z$ has probability at least $p_0>0$ of staying, during $\lceil b^2\rceil$ steps, in the tube of radius $b/32$ around the path which moves linearly from $z$ to $z+be_i$. This follows from Lemma~\ref{bm}, from the scaling of Brownian motion and from the fact that Brownian motion stays close to a given continuous path with positive probability, uniformly in the covariance and in the direction. At the end, the fresh walk is within distance $Jh_l+b/32<b/8$ of $x+be_i$.
+
+We now transfer this bound to the walk which keeps its past. At time $w$, we take the set of the edges reinforced so far as the initial reinforced set of the continuation, and we stop the continuation when it leaves the ball $B(x,2b)$. Let $P$ and $P_H$ be the laws of the fresh walk and of the continuation, respectively, where $H$ denotes the set of the edges reinforced up to time $w$. For the jump chain, \eqref{eq:entropy-green} and Lemma~\ref{green} give $\Ent(P\Vert P_H)\le C J(a)K\log l$. Moreover, if the continuation, which follows the usual rule, stays in the tube until the end, then the local walk either does the same or has been interrupted before. In fact, the two processes use the same proposals up to the interruption.
+
+For the lazy walk we observe also the steps at which the walk stays put, and we argue as follows. Given the same path after time $w$, the laws of the next step under $P$ and under $P_H$ differ only when the current vertex is an endpoint of an edge reinforced before time $w$, and in this case the probabilities of each outcome differ by $O(1-a)$. Each possible move has probability at least $1/(2M)$, and the probability of staying put is at least $1/2$. Recall that two probability measures $\alpha$ and $\beta$ on a finite set satisfy $\Ent(\alpha\Vert\beta)\le\sum_y(\alpha(y)-\beta(y))^2/\beta(y)$, which follows from $\log u\le u-1$ (see~\cite[Lemma~2.7]{Tsy09}). Summing the conditional relative entropies of the single steps, up to the exit from the ball or to the last step, we obtain a bound $C(1-a)^2K\log l$, by the bound on the Green function of the fresh walk. In both constructions, \eqref{eq:binary} now implies that the entrance is completed, or the walk is interrupted, with probability at least $2^{-1/p_0}l^{-C(1-a)^2K/p_0}\ge l^{-.0001}$, for $a\le1$ sufficiently close to one and large $l$. This is a bound on the conditional probability given the past at the good step $w$. An interruption before time $w$ counts as a success as well. This proves {\rm (T1)}.
+
+\paragraph{\bf The tangent ball: assumption (T2).}
+For a position $y$ of the walk during the second stage, consider the translated point $v=u_i+y-x$, and suppose that $|v-z'_i|<L'=63l/4$. Then $v\ne u_i$ and $2L' e_i\cdot(v-u_i)\ge|v-u_i|^2$. Expanding the square of the distance $|v-z_i|$, we obtain
+$$
+ 16l-|v-z_i|\ge |v-u_i|^2/(2016l)>l^{-2}
+$$
+for large $l$, where we used that the distance between distinct points of the lattice is bounded from below. Hence, if $v$ is an observed centre, it is not bad before the interruption. As $y\in B(v,l)$, property {\rm (D1)} at scale $l$ holds for all the completed windows of length $h_l$ which started at $y$ in the past. In a trial at the coarse scale all these centres are observed. In a trial at the fine scale, if $v\notin B_{\rm obs}$ then $y\in\mathcal A'$, since $|v-u_i|\le32r$, $u_i\in B_{\rm obs}$ and $|v-y|\le r$; in this case we use {\rm (A2)}. The translation is fixed at the beginning of the trial, and these facts hold for the whole history of the walk before the trial. By the paragraph on the number of visited cells in Subsection~\ref{sec:monitor}, the past range in the tangent ball, translated back, has $O(l^2\log R)$ cells. We then use the conditional comparison of Lemma~\ref{retry} with $m=\lceil A_0 l^2\rceil$, which is at most $4R^2$ if $C_*$ is large. As $m^{.492}=O(l^{.984})<l^{.986}$ and $m^{-6}\le l^{-10}$, assumption {\rm (T2)} follows.
+
+
+Let $F$ be a set which can be the set of the bad centres at an accumulation time, and let $\mathcal H\subset F$ be a maximal subset of $F$ whose points are mutually at distance at least $l/10$. We apply Lemma~\ref{flux} to $F$, with $k=k_0$ at the coarse scale and $k=k_1$ at the fine scale. At the coarse scale, the centres $u_i$ given by the lemma lie in $B_{1.8R}$ for large $C_*$. Outside the exceptional event of the paragraph on the failed centres in Subsection~\ref{sec:monitor}, we can delete from the list the centres which have failed, and this decreases the sum of the weights by at most $F_0$. Each of the remaining centres is saturated. The number of terms is at most $J_{\rm list}$, where $J_{\rm list}$ is a fixed constant given by a packing argument, in $B_{2R}$ at the coarse scale and in the cover by $k_1+1$ balls at the fine scale. On each sphere we fix a set of $O(l^{3d})$ points such that every point of the sphere is within distance $l^{-2}/2$ of this set, and we replace $\bar z_i$ by a point $z_i$ of this set within distance $l^{-2}/2$ of it. The ball $B(z_i,16l-l^{-2})$ does not intersect $F$. We round the weights down to multiples of $1/\lceil2J_{\rm list}+2\rceil$, and we omit the terms with zero weight. The resulting weights $a_i$ have sum at least $c_2\sqrt k$ for large $k$, where $c_2>0$ depends only on the graph, since the rounding decreases the sum by less than one. Notice that the positive weights are bounded from below by a constant which is fixed once the geometry is chosen.
+
+A deterministic list specifies the scale, the annulus when it is used, the set $\mathcal H$, the centres which are kept, the rounded points and the weights. There are at most $R^{C_{\rm list}}$ such lists, where $C_{\rm list}=dJ_*+4dJ_{\rm list}+2$, using common bounds for the two scales.
+
+For each list we fix one set $F$, and the points $\bar z_i$ of Lemma~\ref{flux}, which give rise to it. These determine the estimates on Brownian motion that we use. The interruption depends only on the list and on the path of the walk. Hence it can be applied even if the final set of bad centres differs from $F$. The holes and the balls $B(z_i,16l-l^{-2})$ are fixed before the walk starts.
+
+\paragraph{\bf The escape: assumption (T3).}
+At an inner hit, the walk is within distance $l+3l/4+l^{-2}/2<3l$ of $\bar z_i$. Moreover $U\subset U_5$ and $U_8\subset F^{8l}$, for the set $F$ fixed for the list. Consider first the coarse scale. The comparison with Brownian motion for $4R^2$ steps has error $o(s)$. On the event of Lemma~\ref{flux}, case~1, the walk stays in $B_{1.9R}\setminus U_5$ up to time $\lfloor t_i\rfloor$ or until the interruption, and in the first case it makes at least $R^2/25-2$ visits to $B_R$. After subtracting the probability that the comparison fails, the probability of this event is at least $w_i=a_i/2$.
+
+Consider now the fine scale. Let $p_\delta>0$ be a uniform lower bound for the probability that a Brownian motion started from any point of $B_{tR}$ stays, for $R^2$ units of time, in the tube of width $\delta R/4$ around the segment to zero, moving along it linearly, and then stays in the ball of the same width around zero for another $R^2$ units of time. This bound depends only on the graph and on $\delta$. Choose $D_1$ so large that $CJ_*(e^{-cD_1}+D_1^{-1})<p_\delta/4$, with the constants of~\eqref{hole}, and use this $D_1$ in case~2 of Lemma~\ref{flux}. The narrow comparison at $T_1r^2$ has error $o(r)$. As $u_i\in B_{\rm obs}$, the whole region $B(\bar z_i,M_1r)$ of Lemma~\ref{flux} lies in $B_{(t-\xi)R}$, at distance of order $\xi R$ from its boundary. Hence, with probability at least $a_i/2$, either the walk is interrupted before it returns to $U_5$, or the first part of the path, of length $T_1r^2$, ends outside $U_{D_1}$ and inside $B_{(t-\xi)R}$ without hitting $U_5$. If the interruption occurs at the same time, we count it as an interruption. Which of the two alternatives occurs is known at the end of this first part.
+
+We now condition on the past at the end of the first part. The probability that the walk reaches $U_5$ within $2R^2$ steps, before the interruption and before the exit from $E_w$, is at most $CJ_*(e^{-cD_1}+D_1^{-1})+o(1)$. This follows by the dyadic argument used for~\eqref{hole}, with the wide comparisons for $m\ge R^{1.5}$ and the narrow comparisons below this threshold. The additional probability that the walk leaves $E_n$ within a shorter number $m$ of steps is at most $m^{-6}+C\exp(-c\xi^2R^2/m)$, since the starting point is at distance at least $2\xi R$ from the boundary. These errors, summed from $\lceil D_1r^2\rceil$ on, are $o(1)$. We now use the wide comparison and the tube of probability $p_\delta$. Subtracting the probability of hitting a hole and the probability that a comparison fails, we obtain that, with probability at least $p_\delta/2$, either the walk is interrupted or it makes $R^2$ visits to $B_R$ before returning to $U$. The two parts of the path last less than $4R^2$ steps, since $T_1r^2=o(R^2)$. Hence {\rm (T3)} holds with $w_i=p_\delta a_i/4$. Notice that the factor $p_\delta/4$ does not depend on $k_1$ and $\xi$.
+
+We next show that the bad centres do not accumulate.
+We apply Lemma~\ref{trial} separately to each deterministic list. As $L_l\ge C_0l^2\log l/3$, the exponent in the lemma is at most
+$$
+ 1+\frac{2M_R}{c_0 R^2}+\frac{\lambda}{l^2}
+      -\frac{\lambda C_0}{3}\log l\sum_i w_i .
+$$
+First, we choose $k_0$ large, using $\sum_iw_i\ge c_2\sqrt{k_0}/2$ and $\log s\ge(\log R)/2$. Then we choose $C_*$ large, and then $\delta$. Next, we choose $k_1$ large, using $\sum_i w_i\ge p_\delta c_2\sqrt{k_1}/4$ and $\log r\ge\eta\log R$. With these choices, both exponents are at most $-C_0\log R$ for large $R$. We then fix $\xi$, the bounds on the lists and the constants of the fine scale, and finally $C_0>C_{\rm list}+P_*+10$, large enough for Lemma~\ref{green} as well.
+Suppose that the bad centres accumulate, outside the exceptional events considered so far, and take the list obtained from the bad centres at the accumulation time. At the fine scale one has $\nu>T_0$. As a bad centre remains bad, the list accounts for all the centres which became bad earlier, the balls $B(z_i,16l-l^{-2})$ contain no bad centres, and none of the centres kept in the list has failed. At the fine scale we use an annulus for which {\rm (A1)} and {\rm (A2)} hold up to the last step. Each ball of the list has received $L_l$ visits by the interruption, where the last step is counted as in Lemma~\ref{trial}. Summing the bound of Lemma~\ref{trial} over the lists, we conclude that, except on an event of probability at most $3R^{-P_*-5}$, the bad centres do not accumulate at the coarse scale and, for some annulus for which {\rm (A1)} and {\rm (A2)} hold, they do not accumulate at the fine scale. For that annulus, the two bounds of Lemma~\ref{log} hold up to the last step, when $\mathcal H$ is a maximal set of bad centres at the fine scale, at the end of the observation, which are mutually at distance at least $r/10$.
+
+\subsection{End of the induction and proof of Theorem~\ref{main}~a)}\label{sec:periodic-end}
+We can now prove $\mathsf D(R)$. Consider the annulus given by the previous subsection, and take a maximal set of bad centres at the fine scale, at the end of the observation, which are mutually at distance at least $r$. It has fewer than $k_1$ elements. We take as exceptional balls the balls of radius $r^d$ centred at these centres.
+
+\smallskip
+\noindent\textbf{Property (D2).} A window of length $h_r$ which starts in $B_{1.01R}$ outside the exceptional balls, and is completed strictly before the last step, starts at a centre of the fine scale which is not bad. Hence at least a fraction $p_r$ of its steps are good at scale $r$. Let $y$ be the position of the walk at one of these steps. The part of the past range within distance $\rho r$ of $y$ has potential at most $K\log r$. The part between distance $\rho r$ and distance $\rho R$ is inside $B_{tR}$, and the point $z=y$ is allowed in Lemma~\ref{log}. Outside $U_L$ we use the bound on the sum of Lemma~\ref{log}, with the factor $1+D^2/\rho^2$. Each centre in $\mathcal H$ is within distance $r$ of the centre of an exceptional ball, hence $\dist(y,U_L)\ge r^d-r-Jh_r-Lr\ge r^d/2$. Counting the distinct cells, the contribution of $U_L$ is at most $C J_*(Lr+1)^d/r^{2d}=o(1)$. Taking
+$$
+              K>3(1+D^2/\rho^2)C_{\log}+3
+$$
+and using $\log r\le2\eta\log R$, we obtain that these steps are good at scale $R$. This gives {\rm (D2)}, even for the windows which start in the slightly larger ball $B_{1.01R}$.
+
+\smallskip
+\noindent\textbf{Property (D1).} We use Lemma~\ref{site} at each of the first $M_R$ visits to $B_R$. All the corresponding windows are far from the boundary of the ball of the local walk, and they can be continued after the visit limit or the finite time horizon. We choose the exponent $A$ in that lemma so that $M_Rh_R^{-A}\le R^{-P_*-5}$. In a window of length $h_R$, the walk stays in $B_{1.01R}$. We divide the window into windows of length $h_r$, and we discard the last, incomplete one and those which start in the exceptional balls. As the bound of Lemma~\ref{site} holds simultaneously for all the cells, the fact that the exceptional balls are random is not a problem. The total number of steps which are discarded is at most
+$$
+ h_r\big(1+Ck_1(r^d+1)^d h_R^{.6}\big)
+ =O(R^{.04\eta+d^2\eta+.024})=o(h_R/\log R).
+$$
+In each of the remaining windows at least a fraction $p_r$ of the steps are good at scale $R$, and $p_r-p_R\ge1/\log R$. Hence the fraction of the steps of the whole window which are good at scale $R$ is at least $p_R$. The sum of the probabilities of all the exceptional events is below $R^{-P_*}$. This bound holds for every finite time horizon, for the windows which end strictly before its last step. Letting the time horizon tend to infinity, we obtain $\mathsf D(R)$, also for the local walks whose visit limit is infinite.
+
+We next discuss the choice of the constants and of $a_G$.
+All the numerical exponents are fixed once the dimension is given. The bounds on $Q$, and the comparison with Brownian motion of Lemma~\ref{bm} for large time horizons, depend only on the graph and on the restart estimates which are assumed. Hence the constant $A$ of the reduced visit limits in Lemma~\ref{green} and the constants of Lemma~\ref{trial} can be chosen before the constants $k_0,C_*,\delta,k_1,\xi$ and the bounds on the lists, which we refer to as the geometry. We choose the geometry and $C_0$ in the order given at the end of the previous subsection. We fix the initial scale $R_0$ of the paragraph on the initial scales in Subsection~\ref{sec:occ}, in such a way that $p_R<1$ and $Jh_R\le .01R$ for $R\ge R_0$. We fix the exponent which is needed to sum over the deterministic lists, and the constants of Lemma~\ref{log}. They depend only on the fixed errors of the comparisons, on the geometry and on $C_0$. We choose $K$ so that it covers the initial scales as well, and then $B$ so that it covers all the bounds on the potentials of the past range restricted to a region. At this point, the upper bounds on $1-a$ which are required by Lemma~\ref{bm}, by the entrance and by Lemma~\ref{retry} are fixed and positive.
+
+Choose $R_*$ so large that the arguments above for large scales apply, both smaller scales $s$ and $r$ exceed $R_0$, and $\lfloor\sqrt m/20\rfloor\ge R_0$ whenever $m\ge r_R^2$ and $R>R_*$. The entrance, which is shorter, uses only the comparison of Lemma~\ref{bm} and the bound on the Green function of the fresh walk, and its length tends to infinity. Choose finite thresholds $n_*,j_*$, with $j_*\ge R_0$, above which the arguments for the restart estimate and for the local comparison apply. These thresholds are uniform as $a$ increases to one. We impose on $1-a$ the additional upper bound
+$$
+             \min\{cR_*^{-16},\, n_*^{-201},\, j_*^{-202}\}.
+$$
+The first term covers the scales $R_0\le R\le R_*$, by the paragraph on the initial scales. The other two cover the restart estimates and the local comparisons below the thresholds, including the estimate at the first entry below $R_0$, by the bounds $n(1-a)$ and $j^2(1-a)$, for each comparison, on the probability that the two walks differ. These finitely many restrictions define a number $a_G<1$ such that all the comparisons hold for $a_G\le a\le1$.
+
+We next discuss the induction and the conclusion.
+To see that the induction can be carried out, recall the order in which the estimates are used at stage $N$. Lemmas~\ref{bm} and~\ref{green} for the time horizon $N-1$ use the restart estimates and the local comparisons of earlier stages. The restart estimate $\mathsf S(N)$ uses $\mathsf D(b)$ at a stage which is at most $N/4$. For $N=100R^2$, the proof of $\mathsf D(R)$ uses $\mathsf D(b)$ at earlier stages and comparisons with fresh walks of length at most $4R^2$. The local comparison at scale $R$ uses $\mathsf D(R)$, after the latter has been proved. Hence, by induction, all the estimates hold with the same $a_G$.
+
+Letting the time horizon tend to infinity in Lemma~\ref{green}, and using monotone convergence, we obtain the bound on the Green function of the lazy walk. As the jump times are distinct, the number of visits of the jump chain to a cell is at most the number of visits of the lazy walk. Going back to the original coordinates, which is a fixed linear map, we obtain~\eqref{eq:mainGreen} for $H=\varnothing$. Applying~\eqref{eq:marked-comparison} to the total number of visits to $C_x$, we obtain~\eqref{eq:mainGreen} for every finite $H$, with the same constants. In particular, the expected number of visits to each cell is finite. As there are countably many cells, almost surely every cell is visited only finitely many times. This concludes the proof of Theorem~\ref{main}~a).
+
+\section{The invariance principle}\label{sec:diffusion}
+
+In this section we prove parts b) and c) of Theorem~\ref{main}. The comparison of Section~\ref{sec:periodic-start} holds for the lazy walk. To obtain~\eqref{eq:jump-limit} we first identify the limiting covariance of the lazy walk. We then show that the number of jumps divided by the number of steps converges to a positive constant. On the nearest-neighbour lattice the same comparison can also be made directly for the jump chain.
+
+
+We use the coordinates $Y=\Gamma^{-1/2}\pi X$ of Section~\ref{sec:periodic-start}. Fix a type $o\in I$ as a reference, and consider the fresh walk started at $(0,o)$. Let $V_m$ be the covariance matrix of $Y_m-Y_0$. As the induction is now complete, the estimate of Step 3 in the proof of Lemma~\ref{bm} holds for all $i,j\ge1$, namely
+$$
+                       \|V_{i+j}-V_i-V_j\|\le C(i+j)^{.56}.
+$$
+For each $n$, the differences between consecutive terms of the sequence $2^{-k}V_{2^k n}$, $k\ge0$, are bounded by $C n^{.56}2^{-.44k}$. Hence the sequence converges to a limit $V(n)$. Applying the same estimate at $2^ki,2^kj$ and dividing by $2^k$, we see that $V(n)$ is additive in $n$. Hence $V(n)=nQ_\infty$ and
+\begin{equation}\label{eq:covlim}
+ \|V_n-nQ_\infty\|\le Cn^{.56},\qquad .9\Id\le Q_\infty\le1.1\Id .
+\end{equation}
+For a fixed $T>0$, we use Lemma~\ref{bm} with time horizon $m=\lceil nT\rceil$ and $Q=V_m/m$. This matrix is the same for all the starting types. The error of the coupling, divided by $\sqrt n$, tends to zero in probability. Hence the scaling of Brownian motion and~\eqref{eq:covlim} give the convergence on $C([0,T],\R^d)$, in the original cell coordinates, to a Brownian motion whose covariance matrix at time $t$ is $t\,\Sigma^{\rm lazy}$, where
+$$
+                         \Sigma^{\rm lazy}=\Gamma^{1/2}Q_\infty\Gamma^{1/2}.
+$$
+The same holds on every compact time interval. Notice that the bound on the means in Step 2 of the proof of Lemma~\ref{bm} also shows directly that no centring by a drift is needed.
+
+\paragraph{\bf From the lazy walk to the jump chain.}
+For the lazy walk, set $N_m=\sum_{j=1}^m\ind_{\{X_j\ne X_{j-1}\}}$, the number of jumps in the first $m$ steps. A change of type within the same cell counts as a jump. We estimate $N_m$ by comparing the single steps of the walk and of its restarts.
+
+Consider a walk of length $n$ and the walk restarted at a given time. We count the jumps after that time for the original walk and for its restart, which is a fresh walk driven by the same proposals. The two counts can differ only at the steps at which the two walks make different moves, which were counted in the proof of Lemma~\ref{retry}. The application of that proof to $\mathsf S(n)$ bounds their number by $(\bar h+L_0+1)(1+\lceil n^{.003}\rceil)=O(n^{.05})$, with $\bar h=\lceil n^{.035}\rceil$, except on an event of probability $O(n^{-190})$. On the exceptional event the absolute value of the difference of the two counts is at most $n$.
+
+The numbers of jumps of two fresh walks which start from different types and use the same proposals differ by $O(n^{.06})$ in $L^2$. In fact, as in Step 1 of the proof of Lemma~\ref{bm}, we use the first successful synchronisation block before time $C\log n$. Up to that time the two counts differ by at most $C\log n$. We apply the bound of the previous paragraph to both walks, at the ends of all the blocks which can be the first successful one. The two walks restarted at the end of the successful block jump at the same steps. After the union bound, the probability of the exceptional event is $O(n^{-185})$. These bounds are uniform in the starting types.
+
+Denote by $N_n^o$ the number of jumps of the fresh walk started from the root type. For $i+j=n$, consider the fresh walk which starts from the root type at time $i$ and uses the later proposals, and denote by $\widehat N_j^o$ its number of jumps. This walk is independent of the first $i$ steps. The two comparisons above give
+\begin{equation}\label{eq:clocksplice}
+        \|N_{i+j}^o-N_i^o-\widehat N_j^o\|_2\le C(i+j)^{.06}.
+\end{equation}
+Applying to the expectations the dyadic argument used for~\eqref{eq:covlim}, we obtain a number $\theta$ such that $|\E[N_n^o]-n\theta|\le Cn^{.06}$. At each step the probability of a jump is between $a/M$ and $1/2$, hence $a/M\le\theta\le1/2$. Set $s_n=\Var(N_n^o)^{1/2}$. Centring~\eqref{eq:clocksplice} and using the independence, we obtain
+$$
+                     s_{i+j}\le (s_i^2+s_j^2)^{1/2}+Cn^{.06}.
+$$
+We split $n$ into two halves of almost equal length and divide by $\sqrt n$. The first term is then bounded by the larger of $s_i/\sqrt i$ and $s_j/\sqrt j$. Iterating, the total cost is at most $C\sum_{k\ge0}2^{-.44k}$, since on any branch of the splitting at most two successive lengths lie in the same dyadic interval. Hence $s_n\le C\sqrt n$. By the comparison between different starting types, both bounds hold for a fresh walk started from any type.
+
+By Chebyshev's inequality and the Borel--Cantelli lemma along the squares, $N_{k^2}/k^2\to\theta$ almost surely. As $N_n$ is nondecreasing and $(k+1)^2/k^2\to1$, the convergence holds along all the integers. Set $\tau_m=\inf\{j:N_j=m\}$. Inverting, we obtain $\tau_{\lfloor nt\rfloor}/n\to t/\theta$ almost surely, locally uniformly in $t$; this holds first for fixed $t$, and then on finite grids, by monotonicity and by the continuity of the limit. Recall that $W_m=X_{\tau_m}$. As the composition is continuous at continuous paths (see~\cite[Theorem~14.4]{Bil99}), this deterministic time change yields~\eqref{eq:jump-limit} with
+\begin{equation}\label{eq:jumpcov}
+                          \Sigma_{G,a}=\Sigma^{\rm lazy}/\theta .
+\end{equation}
+Neither of the two factors in~\eqref{eq:jumpcov} depends on the starting type, and $\Sigma_{G,a}$ is positive definite because $\theta>0$. This proves Theorem~\ref{main}~b).
+
+\paragraph{\bf The variance on the nearest-neighbour lattice.}
+On $\Z^d$, the second construction of Subsection~\ref{sec:setup} has only one type, uses one independent proposal for each jump, and has $\Gamma=\Id/d$. We apply the same induction directly to this construction. By the invariance of the lattice under reflections and permutations of the coordinates, $\E[W_n]=0$ and $\Cov(W_n)=v_n\Id$. Going back to the original coordinates in~\eqref{eq:covlim}, we obtain $|v_n-n\sigma_{d,a}^2|\le C_dn^{.56}$ and $.9/d\le\sigma_{d,a}^2\le1.1/d$. The two constructions give the same limit for the jump chain, by the uniqueness of the limit in law. Taking the larger of the two thresholds for $a$, all the conclusions hold on the same interval of values of $a$. Both thresholds, and the constant $C_d$ in the error term, depend only on $d$. For $a=1$ each jump has covariance $\Id/d$. This proves~\eqref{eq:scalar-variance} and completes the proof of Theorem~\ref{main}.
+
+\section*{AI Statement}
+ChatGPT and Claude were used. In particular, the authors  have been working for a while on how to conjugate the induction technique with our change of measure \cite{CT} and representation of ORRW as random walk in a dynamic percolation cluster.  The authors used AI also to prepare  verification code (Lean). The authors are responsible for the mathematical content and its presentation.
+
+\par\needspace{11\baselineskip}
+\begingroup
+\linespread{1.10}\selectfont
+\newcommand{\etalchar}[1]{$^{#1}$}
+\begin{thebibliography}{CoTh06}
+
+\bibitem[ACK14]{ACK14}
+O.~Angel, N.~Crawford, and G.~Kozma.
+\newblock Localization for linearly edge reinforced random walks.
+\newblock {\em Duke Math. J.}, 163(5):889--921, 2014.
+
+\bibitem[Azu67]{Azu67}
+K.~Azuma.
+\newblock Weighted sums of certain dependent random variables.
+\newblock {\em T\^ohoku Math. J. (2)}, 19:357--367, 1967.
+
+\bibitem[Bef11]{Bef11}
+V.~Beffara.
+\newblock M\'ecanique statistique et criticalit\'e en dimension deux.
+\newblock Habilitation \`a diriger des recherches, \'Ecole Normale Sup\'erieure
+  de Lyon, 2011.
+
+\bibitem[Bil99]{Bil99}
+P.~Billingsley.
+\newblock {\em Convergence of Probability Measures}.
+\newblock Wiley Series in Probability and Statistics. John Wiley \& Sons, New
+  York, second edition, 1999.
+
+\bibitem[BLM13]{BLM13}
+S.~Boucheron, G.~Lugosi, and P.~Massart.
+\newblock {\em Concentration Inequalities: A Nonasymptotic Theory of
+  Independence}.
+\newblock Oxford University Press, Oxford, 2013.
+
+\bibitem[BRP26]{BRP}
+A.~Bou-Rabee and Y.~Peres.
+\newblock Once-reinforced random walk on {$\mathbb{Z}^d$} has range exponent at
+  least {$d/(d+1)$}.
+\newblock Preprint, \href{https://arxiv.org/abs/2610.00090}{arXiv:2610.00090},
+  2026.
+
+\bibitem[CD87]{CD87}
+D.~Coppersmith and P.~Diaconis.
+\newblock Random walk with reinforcement.
+\newblock Unpublished manuscript, 1987.
+
+\bibitem[Cha06]{Cha06}
+S.~Chatterjee.
+\newblock A generalization of the {L}indeberg principle.
+\newblock {\em Ann. Probab.}, 34(6):2061--2076, 2006.
+
+\bibitem[CKS20]{CKS20}
+A.~Collevecchio, D.~Kious, and V.~Sidoravicius.
+\newblock The branching-ruin number and the critical parameter of
+  once-reinforced random walk on trees.
+\newblock {\em Comm. Pure Appl. Math.}, 73(1):210--236, 2020.
+
+\bibitem[Col06]{Col06}
+A.~Collevecchio.
+\newblock On the transience of processes defined on {G}alton--{W}atson trees.
+\newblock {\em Ann. Probab.}, 34(3):870--878, 2006.
+
+\bibitem[CoTh06]{CoTh06}
+T.~M. Cover and J.~A. Thomas.
+\newblock {\em Elements of Information Theory}.
+\newblock Wiley-Interscience, Hoboken, NJ, second edition, 2006.
+
+\bibitem[CT25]{CT}
+A.~Collevecchio and P.~Tarr\`es.
+\newblock Once-reinforced and self-interacting random walks beyond
+  exchangeability.
+\newblock Preprint, \href{https://arxiv.org/abs/2509.04318}{arXiv:2509.04318},
+  2025.
+
+\bibitem[Dav90]{Davis90}
+B.~Davis.
+\newblock Reinforced random walk.
+\newblock {\em Probab. Theory Related Fields}, 84(2):203--229, 1990.
+
+\bibitem[DGHS21]{DGHS21}
+A.~Dembo, P.~Groisman, R.~Huang, and V.~Sidoravicius.
+\newblock Averaging principle and shape theorem for a growth model with memory.
+\newblock {\em Comm. Pure Appl. Math.}, 74(7):1453--1492, 2021.
+
+\bibitem[DHS14]{DHS}
+A.~Dembo, R.~Huang, and V.~Sidoravicius.
+\newblock Monotone interaction of walk and graph: recurrence versus transience.
+\newblock {\em Electron. Commun. Probab.}, 19:paper no.~76, 1--12, 2014.
+
+\bibitem[DKL02]{DKL02}
+R.~Durrett, H.~Kesten, and V.~Limic.
+\newblock Once edge-reinforced random walk on a tree.
+\newblock {\em Probab. Theory Related Fields}, 122(4):567--592, 2002.
+
+\bibitem[DST15]{DST15}
+M.~Disertori, C.~Sabot, and P.~Tarr\`es.
+\newblock Transience of edge-reinforced random walk.
+\newblock {\em Comm. Math. Phys.}, 339(1):121--148, 2015.
+
+\bibitem[EK26]{EK}
+D.~Elboim and G.~Kozma.
+\newblock Once-reinforced random walk in high dimensions.
+\newblock Preprint, \href{https://arxiv.org/abs/2601.17972}{arXiv:2601.17972},
+  2026.
+
+\bibitem[ES22]{ES}
+D.~Elboim and A.~Sly.
+\newblock Infinite cycles in the interchange process in five dimensions.
+\newblock Preprint, \href{https://arxiv.org/abs/2211.17023}{arXiv:2211.17023},
+  2022.
+
+\bibitem[Koz13]{Koz13}
+G.~Kozma.
+\newblock Reinforced random walk.
+\newblock In {\em European Congress of Mathematics (Krak\'ow, 2012)}, pages
+  429--443. Eur. Math. Soc., Z\"urich, 2013.
+
+\bibitem[KS18]{KS18}
+D.~Kious and V.~Sidoravicius.
+\newblock Phase transition for the once-reinforced random walk on
+  {$\mathbb{Z}^d$}-like trees.
+\newblock {\em Ann. Probab.}, 46(4):2121--2133, 2018.
+
+\bibitem[KSS21]{KSS}
+D.~Kious, B.~Schapira, and A.~Singh.
+\newblock Once reinforced random walk on {$\mathbb{Z}\times\Gamma$}.
+\newblock {\em Ann. Inst. Henri Poincar\'e Probab. Stat.}, 57(4):2219--2242,
+  2021.
+
+\bibitem[LL10]{LL}
+G.~F. Lawler and V.~Limic.
+\newblock {\em Random Walk: A Modern Introduction}, volume 123 of {\em
+  Cambridge Studies in Advanced Mathematics}.
+\newblock Cambridge University Press, Cambridge, 2010.
+
+\bibitem[LP16]{LP16}
+R.~Lyons and Y.~Peres.
+\newblock {\em Probability on Trees and Networks}, volume~42 of {\em Cambridge
+  Series in Statistical and Probabilistic Mathematics}.
+\newblock Cambridge University Press, New York, 2016.
+
+\bibitem[MP10]{MP10}
+P.~M\"orters and Y.~Peres.
+\newblock {\em Brownian Motion}, volume~30 of {\em Cambridge Series in
+  Statistical and Probabilistic Mathematics}.
+\newblock Cambridge University Press, Cambridge, 2010.
+
+\bibitem[MR06]{MR06}
+F.~Merkl and S.~W.~W. Rolles.
+\newblock Linearly edge-reinforced random walks.
+\newblock In {\em Dynamics \& Stochastics}, volume~48 of {\em IMS Lecture
+  Notes--Monograph Series}, pages 66--77. Inst. Math. Statist., Beachwood, OH,
+  2006.
+
+\bibitem[OBHB00]{OBHB00}
+A.~Ordemann, G.~Berkolaiko, S.~Havlin, and A.~Bunde.
+\newblock Swelling-collapse transition of self-attracting walks.
+\newblock {\em Phys. Rev. E}, 61(2):R1005--R1007, 2000.
+
+\bibitem[OTB{\etalchar{+}}01]{OTBHB01}
+A.~Ordemann, E.~Tomer, G.~Berkolaiko, S.~Havlin, and A.~Bunde.
+\newblock Structural properties of self-attracting walks.
+\newblock {\em Phys. Rev. E}, 64(4):046117, 2001.
+
+\bibitem[PS21]{PS21}
+P.~Pfaffelhuber and J.~Stiefel.
+\newblock The range of once-reinforced random walk in one dimension.
+\newblock {\em Random Structures Algorithms}, 58(1):164--175, 2021.
+
+\bibitem[Sel06]{Sellke}
+T.~Sellke.
+\newblock Recurrence of reinforced random walk on a ladder.
+\newblock {\em Electron. J. Probab.}, 11:paper no.~11, 301--310, 2006.
+
+\bibitem[ST15]{ST15}
+C.~Sabot and P.~Tarr\`es.
+\newblock Edge-reinforced random walk, vertex-reinforced jump process and the
+  supersymmetric hyperbolic sigma model.
+\newblock {\em J. Eur. Math. Soc. (JEMS)}, 17(9):2353--2378, 2015.
+
+\bibitem[Tho00]{Tho00}
+H.~Thorisson.
+\newblock {\em Coupling, Stationarity, and Regeneration}.
+\newblock Springer, New York, 2000.
+
+\bibitem[Tsy09]{Tsy09}
+A.~B. Tsybakov.
+\newblock {\em Introduction to Nonparametric Estimation}.
+\newblock Springer Series in Statistics. Springer, New York, 2009.
+
+\bibitem[Ver02]{Ver02}
+M.~Vervoort.
+\newblock Reinforced random walks.
+\newblock Unpublished manuscript, 2002.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
