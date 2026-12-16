@@ -1,0 +1,4 @@
+Checked modules 615, safe records 13633, distinct roots 13630
+Kinds [(inductive, 102), (theorem, 8455), (definition, 4862), (constructor, 109), (recursor, 102)]
+Transitive closure with dependencies 68655
+Union of all axiom sets #[propext, Quot.sound, Classical.choice]
