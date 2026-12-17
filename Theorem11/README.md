@@ -1,6 +1,6 @@
 # Lean proof of Theorem 1.1
 
-[`ORRW.Theorem11.main`](lean/ManuscriptTheorem11.lean) states and proves Theorem 1.1 of the [manuscript](../ORRW-Tra.tex) in one declaration. The [verification record](../verification/theorem-1.1/README.md) links parts (a)–(c) of the theorem to the Lean statement.
+[`ORRW.Theorem11.main`](lean/ManuscriptTheorem11.lean) states and proves Theorem 1.1 of the [manuscript](../ORRW-Tra.tex) in one declaration. The [verification record](../verification/theorem-1.1/README.md) links parts (a)–(c) of the theorem to the Lean statement. The [status table](../README.md#formalisation-status-of-the-proof) in the main README lists, for each lemma and step of the proof, the Lean theorems that establish it.
 
 The 615 modules here are byte-for-byte the sources of the verified commit [`6cb1336`](https://github.com/andreacollevecchio-ctrl/ORRW/commit/6cb13360350d5256223bee870756678f7d555d83) of the original `ORRW` repository. [`sources.sha256`](sources.sha256) is that commit's source manifest, unchanged. The module names stay flat, as in the verified build, for example `import ManuscriptPathLaw`.
 
