@@ -15,4 +15,17 @@ The independent rebuild of the Lean proof compiled all 615 modules. All 2,035 na
 - [Independent verification report (PDF)](verification/theorem-1.1/ORRW_Theorem11_Independent_Verification_79B.pdf)
 - [Complete verification evidence (ZIP)](verification/theorem-1.1/ORRW_Theorem11_79B_Evidence.zip)
 
-The report, logs and evidence are hosted here. Rebuilding the proof requires access to the original `ORRW` repository. The [reproducibility notes](verification/theorem-1.1/README.md#reproducibility-notes) explain one difference in a compiled file’s checksum.
+The report, logs and evidence are hosted here. The [reproducibility notes](verification/theorem-1.1/README.md#reproducibility-notes) explain one difference in a compiled file’s checksum.
+
+## Building the Lean proof
+
+The Lean sources are in [`Theorem11/`](Theorem11/README.md). They are byte-for-byte the 615 modules of the verified commit, and Lake builds them directly. With [elan](https://github.com/leanprover/elan) installed, run from the repository root:
+
+```bash
+lake exe cache get
+lake build
+lake env lean -DwarningAsError=true Theorem11/audit/theorem11_main.lean
+lake env lean -DwarningAsError=true Theorem11/audit/axioms.lean
+```
+
+The first command downloads the prebuilt Mathlib. `lake build` compiles all 615 modules with warnings treated as errors. The last two commands print the statement and axioms of `ORRW.Theorem11.main` and run the combined audit of 2,035 declarations. See [Theorem11/README.md](Theorem11/README.md) for the layout and the source check.

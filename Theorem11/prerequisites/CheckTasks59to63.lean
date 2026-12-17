@@ -1,0 +1,12 @@
+import ObservedRowWindowTests
+import ObservedParentWindows
+import ControllerInductionEarlierScale
+import PredictableProposalInterleaving
+
+#print axioms ORRW.ObservedRowController.Conditioning.restricted_child_failure_before_capR
+#print axioms ORRW.ObservedRowController.restricted_child_failure_concreteR
+#print axioms ORRW.ParentWindowVisitBound.window_bound
+#print axioms ORRW.ObservedRowController.periodic_observed_window
+#print axioms ORRW.ObservedRowController.periodic_observed_parent
+#print axioms ORRW.ControllerInductionEarlierScale.exists_aG_earlier
+#print axioms ORRW.Theorem11.JumpClock.Interleaving.graph_tick_driven_law_eq

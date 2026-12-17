@@ -30,9 +30,9 @@ Lean’s kernel checked the formal proof. ChatGPT (OpenAI) ran the clean build a
 
 ## Reproduce the check
 
-The [direct output](Direct.log) and [project-wide axiom check](all-axioms.log) can be read here. Rebuilding requires the Lean sources from the original `ORRW` repository. While that repository is private, the source links and clone command require access to it.
+The [direct output](Direct.log) and [project-wide axiom check](all-axioms.log) can be read here. The same 615 sources, byte for byte, are now in [`Theorem11/`](../../Theorem11/README.md) of this repository. Lake builds them there, as described in [Building the Lean proof](../../README.md#building-the-lean-proof).
 
-With Git, Bash and Lean’s `elan` toolchain manager installed, run these commands in a fresh directory. The first run requires network access for dependencies.
+The commands below rebuild the original snapshot with its own build script. While the original `ORRW` repository is private, its source links and clone command require access to it. With Git, Bash and Lean’s `elan` toolchain manager installed, run these commands in a fresh directory. The first run requires network access for dependencies.
 
 ```bash
 git clone https://github.com/andreacollevecchio-ctrl/ORRW.git ORRW-check
